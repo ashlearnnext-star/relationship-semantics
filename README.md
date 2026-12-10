@@ -1,6 +1,6 @@
 # Relationship semantics in semantic layers
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25028949.svg)](https://doi.org/10.5281/zenodo.25028949)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25028948.svg)](https://doi.org/10.5281/zenodo.25028948)
 
 Code, vocabulary and results for the paper *Beyond Cardinality: Aggregation Semantics of Relationships in
 Semantic Layers* (submitted to the ESWC 2027 In-Use track).

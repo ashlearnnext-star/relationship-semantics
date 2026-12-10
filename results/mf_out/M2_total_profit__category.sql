@@ -1,0 +1,14 @@
+⠋ Initiating query…⠙ Initiating query…✔ Success 🦄 - query completed after 0.07 seconds
+🔎 SQL (remove --explain to see data or add --show-dataflow-plan to see the generated dataflow plan):
+
+SELECT
+  item_src_10000.i_category AS item__i_category
+  , SUM(store_sales_src_10000.ss_net_profit) AS total_profit
+FROM "mf"."main"."ss" store_sales_src_10000
+LEFT OUTER JOIN
+  "mf"."main"."item" item_src_10000
+ON
+  store_sales_src_10000.ss_item_sk = item_src_10000.i_item_sk
+GROUP BY
+  item_src_10000.i_category
+

@@ -1,0 +1,48 @@
+# Draft vocabulary for relationship aggregation semantics (9 Dec 2026). Namespace is a placeholder until a
+# permanent IRI (e.g. w3id.org) is registered for the resource.
+@prefix rs:   <https://example.org/relsem#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+rs:Relationship a owl:Class ;
+  rdfs:comment "A declared link between two datasets of a semantic model, by equated key columns." .
+
+# R1: unmatched rows (OWL: open world, no notion of a dropped row; SHACL: can test the data, cannot state the choice)
+rs:unmatchedRows a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain rs:Relationship ;
+  rdfs:range rs:UnmatchedRowPolicy ;
+  rdfs:comment "What a query does with a row on the many side whose key matches no row on the other side." .
+rs:UnmatchedRowPolicy a owl:Class .
+rs:Retain a rs:UnmatchedRowPolicy ; rdfs:comment "Keep the row; its dimension attributes are unknown (outer join)." .
+rs:Drop a rs:UnmatchedRowPolicy ; rdfs:comment "Exclude the row from every result that uses the relationship (inner join)." .
+
+# R2: cardinality and fan-out (OWL/SHACL can state and test cardinality; neither says how to aggregate when it fans out)
+rs:cardinality a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain rs:Relationship ;
+  rdfs:range rs:Cardinality .
+rs:Cardinality a owl:Class .
+rs:ManyToOne a rs:Cardinality . rs:OneToMany a rs:Cardinality . rs:OneToOne a rs:Cardinality . rs:ManyToMany a rs:Cardinality .
+rs:measureGrain a owl:ObjectProperty ;
+  rdfs:comment "The dataset whose rows a measure is aggregated over; a measure is never aggregated over the rows of a join that repeats them." .
+rs:fanOut a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:range rs:FanOutPolicy ;
+  rdfs:comment "What a query does when a path from a measure's grain increases the number of rows." .
+rs:FanOutPolicy a owl:Class .
+rs:GrainSafe a rs:FanOutPolicy ; rdfs:comment "Aggregate each measure at its own grain, then combine (symmetric aggregates, per-fact aggregation)." .
+rs:Reject a rs:FanOutPolicy ; rdfs:comment "Refuse the query." .
+
+# R2 (found by executing dbt MetricFlow, 9 Dec 2026): which dimension rows a dimension-level measure covers
+rs:memberScope a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:range rs:MemberScope ;
+  rdfs:comment "For a measure stored on a dimension and used with a fact: aggregate it over all rows of the dimension, or only over the rows the facts in the query reference." .
+rs:MemberScope a owl:Class .
+rs:AllMembers a rs:MemberScope ; rdfs:comment "Every row of the dimension (dbt MetricFlow)." .
+rs:ReferencedMembers a rs:MemberScope ; rdfs:comment "Only dimension rows matched by fact rows in scope (symmetric aggregates over the joined rows)." .
+
+# R3 / R5: when a relationship is applied
+rs:joinScope a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain rs:Relationship ; rdfs:range rs:JoinScope .
+rs:JoinScope a owl:Class .
+rs:WhenReferenced a rs:JoinScope ; rdfs:comment "Applied only when the query references the other side." .
+rs:Always a rs:JoinScope ; rdfs:comment "Applied to every query over the dataset (a flattened table)." .
+
+# R4: direction
+rs:traversal a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain rs:Relationship ; rdfs:range rs:Traversal .
+rs:Traversal a owl:Class .
+rs:Forward a rs:Traversal . rs:Reverse a rs:Traversal . rs:Both a rs:Traversal .

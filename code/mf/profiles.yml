@@ -1,0 +1,11 @@
+tpcds_mf:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('MF_DB', 'mf.duckdb') }}"
+      threads: 2
+      attach:
+        - path: "{{ env_var('TPCDS_DB') }}"
+          alias: tpcds
+          read_only: true

@@ -1,0 +1,84 @@
+models:
+  - name: metricflow_time_spine
+    time_spine:
+      standard_granularity_column: date_day
+    columns:
+      - name: date_day
+        granularity: day
+
+semantic_models:
+  - name: store_sales
+    model: ref('ss')
+    primary_entity: sale
+    defaults: {agg_time_dimension: sold_date}
+    entities:
+      - {name: customer, type: foreign, expr: ss_customer_sk}
+      - {name: store, type: foreign, expr: ss_store_sk}
+      - {name: item, type: foreign, expr: ss_item_sk}
+      - {name: date_key, type: foreign, expr: ss_sold_date_sk}
+    dimensions:
+      - {name: sold_date, type: time, type_params: {time_granularity: day}}
+    measures:
+      - {name: sales_amount, agg: sum, expr: ss_ext_sales_price}
+      - {name: profit_amount, agg: sum, expr: ss_net_profit}
+      - {name: distinct_customers, agg: count_distinct, expr: ss_customer_sk}
+
+  - name: store_returns
+    model: ref('sr')
+    primary_entity: return_line
+    defaults: {agg_time_dimension: returned_date}
+    entities:
+      - {name: customer, type: foreign, expr: sr_customer_sk}
+      - {name: store, type: foreign, expr: sr_store_sk}
+      - {name: item, type: foreign, expr: sr_item_sk}
+      - {name: date_key, type: foreign, expr: sr_returned_date_sk}
+    dimensions:
+      - {name: returned_date, type: time, type_params: {time_granularity: day}}
+    measures:
+      - {name: returns_amount, agg: sum, expr: sr_return_amt}
+
+  - name: customer
+    model: ref('customer')
+    entities: [{name: customer, type: primary, expr: c_customer_sk}]
+    dimensions: [{name: c_birth_country, type: categorical}]
+
+  - name: item
+    model: ref('item')
+    entities: [{name: item, type: primary, expr: i_item_sk}]
+    dimensions: [{name: i_category, type: categorical}]
+
+  - name: date_dim
+    model: ref('date_dim')
+    entities: [{name: date_key, type: primary, expr: d_date_sk}]
+    dimensions: [{name: d_year, type: categorical}]
+
+  - name: store
+    model: ref('store')
+    defaults: {agg_time_dimension: s_rec_start_date}
+    entities: [{name: store, type: primary, expr: s_store_sk}]
+    dimensions:
+      - {name: s_state, type: categorical}
+      - {name: s_rec_start_date, type: time, type_params: {time_granularity: day}}
+    measures:
+      - {name: employees, agg: sum, expr: s_number_employees}
+
+metrics:
+  - {name: total_sales, label: Total sales, type: simple, type_params: {measure: sales_amount}}
+  - {name: total_profit, label: Total profit, type: simple, type_params: {measure: profit_amount}}
+  - {name: customer_count, label: Distinct customers, type: simple, type_params: {measure: distinct_customers}}
+  - name: customer_lifetime_value
+    label: Sales per distinct customer
+    type: ratio
+    type_params: {numerator: total_sales, denominator: customer_count}
+  - {name: store_employees, label: Store employees, type: simple, type_params: {measure: employees}}
+  - name: store_productivity
+    label: Sales per store employee
+    type: ratio
+    type_params: {numerator: total_sales, denominator: store_employees}
+  - {name: total_returns, label: Total returns, type: simple, type_params: {measure: returns_amount}}
+  - name: net_sales
+    label: Net sales
+    type: derived
+    type_params:
+      expr: total_sales - total_returns
+      metrics: [{name: total_sales}, {name: total_returns}]

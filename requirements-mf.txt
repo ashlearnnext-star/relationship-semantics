@@ -1,0 +1,4 @@
+# dbt MetricFlow execution (use a separate virtual environment; versions used for the paper)
+dbt-core==1.12.8
+dbt-metricflow==0.16.0
+dbt-duckdb==1.11.1

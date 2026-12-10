@@ -1,0 +1,16 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix v: <https://example.org/tpcds/vocab#> .
+v:SaleCustomerShape a sh:NodeShape ; sh:targetClass v:StoreSale ;
+  sh:property [ sh:path v:customer ; sh:maxCount 1 ; sh:message "R2: more than one customer" ] ;
+  sh:property [ sh:path v:customer ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "R1: no customer" ] ;
+  sh:property [ sh:path v:customer ; sh:class v:Customer ; sh:message "R1/R6: customer key matches no Customer" ] .
+v:SaleCustomerKeyShape_birthCountry a sh:NodeShape ; sh:targetClass v:Customer ;
+  sh:property [ sh:path v:birthCountry ; sh:maxCount 1 ; sh:message "R2/R6: Customer key not unique" ] .
+v:SaleCustomerKeyShape_customerId a sh:NodeShape ; sh:targetClass v:Customer ;
+  sh:property [ sh:path v:customerId ; sh:maxCount 1 ; sh:message "R2/R6: Customer key not unique" ] .
+v:SaleStoreShape a sh:NodeShape ; sh:targetClass v:StoreSale ;
+  sh:property [ sh:path v:store ; sh:maxCount 1 ; sh:message "R2: more than one store" ] ;
+  sh:property [ sh:path v:store ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "R1: no store" ] ;
+  sh:property [ sh:path v:store ; sh:class v:Store ; sh:message "R1/R6: store key matches no Store" ] .
+v:SaleStoreKeyShape_employees a sh:NodeShape ; sh:targetClass v:Store ;
+  sh:property [ sh:path v:employees ; sh:maxCount 1 ; sh:message "R2/R6: Store key not unique" ] .

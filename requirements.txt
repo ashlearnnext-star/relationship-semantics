@@ -1,0 +1,7 @@
+# RQ1-RQ3 (versions used for the paper's runs: Python 3.12, duckdb 1.4.5)
+duckdb==1.4.5
+pandas
+pyyaml
+rdflib
+pyshacl
+owlrl

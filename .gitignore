@@ -1,0 +1,6 @@
+*.duckdb
+*.duckdb.wal
+code/mf/target/
+code/mf/logs/
+code/mf/dbt_packages/
+__pycache__/

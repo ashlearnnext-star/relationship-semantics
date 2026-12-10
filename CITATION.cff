@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this resource, please cite it as below."
+title: "Relationship semantics in semantic layers: experiments, vocabulary and shapes"
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/ashlearnnext-star/relationship-semantics"
+authors:
+  - family-names: Ramesh Kumar
+    given-names: Ashwin
+    orcid: "https://orcid.org/0009-0007-3996-6856"
+  - family-names: Sandra
+    given-names: Kuladeep
+    orcid: "https://orcid.org/0009-0008-3956-2197"
+  - family-names: Gankidi
+    given-names: Thirupathi
+    orcid: "https://orcid.org/0009-0005-0883-387X"
+keywords: [semantic layer, relationship semantics, summarizability, OWL, SHACL, metric interchange]

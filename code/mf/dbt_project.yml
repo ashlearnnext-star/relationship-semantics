@@ -1,0 +1,8 @@
+name: tpcds_mf
+version: "1.0"
+config-version: 2
+profile: tpcds_mf
+model-paths: ["models"]
+models:
+  tpcds_mf:
+    +materialized: view

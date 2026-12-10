@@ -1,0 +1,325 @@
+{
+ "rule": "rq1_nullsafe.compare (relative 1e-9; absolute 1e-6 at zero; NULL vs value diverges; NULL keys equal)",
+ "summary": {
+  "named_products_at_defaults_differ_from_reference": {
+   "predicted_without_M4": 12,
+   "executed_MetricFlow_M4": 6,
+   "total_of_36": 18,
+   "queries": [
+    "M5_total_returns|category",
+    "M5_total_returns|country",
+    "M5_total_returns|state",
+    "M5_total_returns|total",
+    "M5_total_returns|year",
+    "M5_total_returns|year_category",
+    "M6_net_sales|category",
+    "M6_net_sales|country",
+    "M6_net_sales|state",
+    "M6_net_sales|total",
+    "M6_net_sales|year",
+    "M6_net_sales|year_category",
+    "M4_store_productivity|category",
+    "M4_store_productivity|country",
+    "M4_store_productivity|state",
+    "M4_store_productivity|total",
+    "M4_store_productivity|year",
+    "M4_store_productivity|year_category"
+   ]
+  },
+  "flattening_converter_differs_from_reference_of_36": 36,
+  "MetricFlow_matches_reference_of_36": 30,
+  "MetricFlow_M4": {
+   "M4_store_productivity|total": "differs",
+   "M4_store_productivity|year": "refused",
+   "M4_store_productivity|country": "refused",
+   "M4_store_productivity|category": "refused",
+   "M4_store_productivity|state": "differs",
+   "M4_store_productivity|year_category": "refused"
+  }
+ },
+ "part_a": {
+  "documented defaults": {
+   "profiles": {
+    "Tableau": "left/safe/needed",
+    "Power BI": "left/safe/needed",
+    "Looker": "left/flat/needed",
+    "MetricFlow": "left/safe/needed",
+    "Flattening converter": "inner/flat/all"
+   },
+   "unsupported": {},
+   "conditional": {},
+   "named_products_disagree_of_30_without_M4": [
+    "M5_total_returns|total",
+    "M5_total_returns|year",
+    "M5_total_returns|country",
+    "M5_total_returns|category",
+    "M5_total_returns|state",
+    "M5_total_returns|year_category",
+    "M6_net_sales|total",
+    "M6_net_sales|year",
+    "M6_net_sales|country",
+    "M6_net_sales|category",
+    "M6_net_sales|state",
+    "M6_net_sales|year_category"
+   ],
+   "all_profiles_disagree_of_30_without_M4": [
+    "M1_total_sales|total",
+    "M1_total_sales|year",
+    "M1_total_sales|country",
+    "M1_total_sales|category",
+    "M1_total_sales|state",
+    "M1_total_sales|year_category",
+    "M2_total_profit|total",
+    "M2_total_profit|year",
+    "M2_total_profit|country",
+    "M2_total_profit|category",
+    "M2_total_profit|state",
+    "M2_total_profit|year_category",
+    "M3_customer_lifetime_value|total",
+    "M3_customer_lifetime_value|year",
+    "M3_customer_lifetime_value|country",
+    "M3_customer_lifetime_value|category",
+    "M3_customer_lifetime_value|state",
+    "M3_customer_lifetime_value|year_category",
+    "M5_total_returns|total",
+    "M5_total_returns|year",
+    "M5_total_returns|country",
+    "M5_total_returns|category",
+    "M5_total_returns|state",
+    "M5_total_returns|year_category",
+    "M6_net_sales|total",
+    "M6_net_sales|year",
+    "M6_net_sales|country",
+    "M6_net_sales|category",
+    "M6_net_sales|state",
+    "M6_net_sales|year_category"
+   ],
+   "differs_from_reference_of_30_without_M4": {
+    "Tableau": [],
+    "Power BI": [],
+    "Looker": [
+     "M5_total_returns|total",
+     "M5_total_returns|year",
+     "M5_total_returns|country",
+     "M5_total_returns|category",
+     "M5_total_returns|state",
+     "M5_total_returns|year_category",
+     "M6_net_sales|total",
+     "M6_net_sales|year",
+     "M6_net_sales|country",
+     "M6_net_sales|category",
+     "M6_net_sales|state",
+     "M6_net_sales|year_category"
+    ],
+    "MetricFlow": [],
+    "Flattening converter": [
+     "M1_total_sales|total",
+     "M1_total_sales|year",
+     "M1_total_sales|country",
+     "M1_total_sales|category",
+     "M1_total_sales|state",
+     "M1_total_sales|year_category",
+     "M2_total_profit|total",
+     "M2_total_profit|year",
+     "M2_total_profit|country",
+     "M2_total_profit|category",
+     "M2_total_profit|state",
+     "M2_total_profit|year_category",
+     "M3_customer_lifetime_value|total",
+     "M3_customer_lifetime_value|year",
+     "M3_customer_lifetime_value|country",
+     "M3_customer_lifetime_value|category",
+     "M3_customer_lifetime_value|state",
+     "M3_customer_lifetime_value|year_category",
+     "M5_total_returns|total",
+     "M5_total_returns|year",
+     "M5_total_returns|country",
+     "M5_total_returns|category",
+     "M5_total_returns|state",
+     "M5_total_returns|year_category",
+     "M6_net_sales|total",
+     "M6_net_sales|year",
+     "M6_net_sales|country",
+     "M6_net_sales|category",
+     "M6_net_sales|state",
+     "M6_net_sales|year_category"
+    ]
+   }
+  },
+  "explicit: Retain + GrainSafe": {
+   "profiles": {
+    "Tableau": "left/safe/needed",
+    "Power BI": "left/safe/needed",
+    "Looker": "left/safe/needed",
+    "MetricFlow": "left/safe/needed"
+   },
+   "unsupported": {
+    "Flattening converter": "a single flattened table cannot aggregate measures at different grains"
+   },
+   "conditional": {},
+   "named_products_disagree_of_30_without_M4": [],
+   "all_profiles_disagree_of_30_without_M4": [],
+   "differs_from_reference_of_30_without_M4": {
+    "Tableau": [],
+    "Power BI": [],
+    "Looker": [],
+    "MetricFlow": []
+   }
+  },
+  "explicit: Drop + GrainSafe": {
+   "profiles": {
+    "Tableau": "inner/safe/needed",
+    "Power BI": "inner/safe/needed",
+    "Looker": "inner/safe/needed"
+   },
+   "unsupported": {
+    "MetricFlow": "join type is chosen by MetricFlow (left joins); no inner-join setting",
+    "Flattening converter": "a single flattened table cannot aggregate measures at different grains"
+   },
+   "conditional": {
+    "Tableau": "All records match: assumes every key matches",
+    "Power BI": "Assume referential integrity: DirectQuery only, assumes every key matches"
+   },
+   "named_products_disagree_of_30_without_M4": [],
+   "all_profiles_disagree_of_30_without_M4": [],
+   "differs_from_reference_of_30_without_M4": {
+    "Tableau": [
+     "M1_total_sales|year",
+     "M1_total_sales|country",
+     "M1_total_sales|state",
+     "M1_total_sales|year_category",
+     "M2_total_profit|year",
+     "M2_total_profit|country",
+     "M2_total_profit|state",
+     "M2_total_profit|year_category",
+     "M3_customer_lifetime_value|total",
+     "M3_customer_lifetime_value|year",
+     "M3_customer_lifetime_value|country",
+     "M3_customer_lifetime_value|category",
+     "M3_customer_lifetime_value|state",
+     "M3_customer_lifetime_value|year_category",
+     "M5_total_returns|year",
+     "M5_total_returns|country",
+     "M5_total_returns|state",
+     "M5_total_returns|year_category",
+     "M6_net_sales|year",
+     "M6_net_sales|country",
+     "M6_net_sales|state",
+     "M6_net_sales|year_category"
+    ],
+    "Power BI": [
+     "M1_total_sales|year",
+     "M1_total_sales|country",
+     "M1_total_sales|state",
+     "M1_total_sales|year_category",
+     "M2_total_profit|year",
+     "M2_total_profit|country",
+     "M2_total_profit|state",
+     "M2_total_profit|year_category",
+     "M3_customer_lifetime_value|total",
+     "M3_customer_lifetime_value|year",
+     "M3_customer_lifetime_value|country",
+     "M3_customer_lifetime_value|category",
+     "M3_customer_lifetime_value|state",
+     "M3_customer_lifetime_value|year_category",
+     "M5_total_returns|year",
+     "M5_total_returns|country",
+     "M5_total_returns|state",
+     "M5_total_returns|year_category",
+     "M6_net_sales|year",
+     "M6_net_sales|country",
+     "M6_net_sales|state",
+     "M6_net_sales|year_category"
+    ],
+    "Looker": [
+     "M1_total_sales|year",
+     "M1_total_sales|country",
+     "M1_total_sales|state",
+     "M1_total_sales|year_category",
+     "M2_total_profit|year",
+     "M2_total_profit|country",
+     "M2_total_profit|state",
+     "M2_total_profit|year_category",
+     "M3_customer_lifetime_value|total",
+     "M3_customer_lifetime_value|year",
+     "M3_customer_lifetime_value|country",
+     "M3_customer_lifetime_value|category",
+     "M3_customer_lifetime_value|state",
+     "M3_customer_lifetime_value|year_category",
+     "M5_total_returns|year",
+     "M5_total_returns|country",
+     "M5_total_returns|state",
+     "M5_total_returns|year_category",
+     "M6_net_sales|year",
+     "M6_net_sales|country",
+     "M6_net_sales|state",
+     "M6_net_sales|year_category"
+    ]
+   }
+  }
+ },
+ "part_b_generated_shapes": {
+  "conforms": false,
+  "planted_or_natural": {
+   "missing_customer": 213,
+   "missing_store": 226,
+   "orphan_customer": 25,
+   "duplicate_customer": 10,
+   "duplicate_store": 1
+  },
+  "results": {
+   "R1: no store [Warning]": 226,
+   "R2/R6: Customer key not unique [Violation]": 10,
+   "R2/R6: Store key not unique [Violation]": 1,
+   "R1: no customer [Warning]": 213,
+   "R1/R6: customer key matches no Customer [Violation]": 25
+  }
+ },
+ "part_b_conforming": {
+  "store_returns_rows_with_a_missing_key": 17797,
+  "inner_vs_left_flat_all_differ_of_36": 6,
+  "inner_vs_left_safe_needed_differ_of_36": 0,
+  "inner_vs_left_safe_all_differ_of_36": 0,
+  "flat_vs_safe_left_needed_differ_of_36": 18,
+  "inner_vs_left_flat_all_which": [
+   {
+    "metric": "M6_net_sales",
+    "grouping": "total",
+    "inner_total": 8962687774.69,
+    "left_total": 9228367460.57
+   },
+   {
+    "metric": "M6_net_sales",
+    "grouping": "year",
+    "inner_total": 8962687774.69,
+    "left_total": 9228367460.57
+   },
+   {
+    "metric": "M6_net_sales",
+    "grouping": "country",
+    "inner_total": 8962687774.69,
+    "left_total": 9228367460.57
+   },
+   {
+    "metric": "M6_net_sales",
+    "grouping": "category",
+    "inner_total": 8962687774.69,
+    "left_total": 9228367460.57
+   },
+   {
+    "metric": "M6_net_sales",
+    "grouping": "state",
+    "inner_total": 8962687774.69,
+    "left_total": 9228367460.57
+   },
+   {
+    "metric": "M6_net_sales",
+    "grouping": "year_category",
+    "inner_total": 8962687774.69,
+    "left_total": 9228367460.57
+   }
+  ],
+  "customers_with_sales_and_no_returns": 8425,
+  "any_interpretation_differs_of_36": 18
+ }
+}

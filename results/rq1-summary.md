@@ -1,3 +1,5 @@
+> **Superseded by results/v2/** (NULL-safe comparison rule, used for every number in the paper). The counts are unchanged; this file and rq1_pairs.csv are kept as the record of the first run.
+
 # RQ1 results (run 9 Dec 2026, AWS EC2 t3.large, DuckDB 1.4.5, TPC-DS SF1 from dsdgen)
 
 Code: code/rq1.py. Raw output: rq1_pairs.csv (one row per query x interpretation, compared with the

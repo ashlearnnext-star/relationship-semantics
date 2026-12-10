@@ -1,0 +1,10 @@
+
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix v: <https://example.org/tpcds/vocab#> .
+v:customer a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain v:StoreSale ; rdfs:range v:Customer .
+v:store a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain v:StoreSale ; rdfs:range v:Store .
+v:birthCountry a owl:DatatypeProperty, owl:FunctionalProperty .
+v:customerId a owl:DatatypeProperty, owl:FunctionalProperty .
+v:employees a owl:DatatypeProperty, owl:FunctionalProperty .
+v:StoreSale rdfs:subClassOf [ a owl:Restriction ; owl:onProperty v:customer ; owl:minCardinality 1 ] .

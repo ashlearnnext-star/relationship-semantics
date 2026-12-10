@@ -1,5 +1,5 @@
 #!/bin/bash
-# Converter demo. Needs: TPC-DS SF1 tables as parquet in $1 (store_sales, store, date_dim, customer, item),
+# Converter demo. Needs: TPC-DS SF1 tables as parquet in $1 (store_sales, store_returns, store, date_dim, customer, item),
 # a Python with rdflib, pyshacl and duckdb ($PY), dbt-metricflow + dbt-duckdb ($MF_BIN), Malloy ($MALLOY_PY).
 set -eu
 PY=${PY:-python3}

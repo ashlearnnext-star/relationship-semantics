@@ -1,3 +1,5 @@
+> **Superseded.** This summary predates the executed MetricFlow run. It includes M4 in the predicted profiles and reports 36 of 36 and 0 of 36. The paper (Sect. 6.3) reports named-product disagreement on 18 of 36 queries (12 predicted on the 30 queries without M4, 6 executed on M4) and 36 of 36 with the flattening converter; see results/mf-summary.md and results/v2/. results/rq3_results.json is kept as the record of this earlier run.
+
 # RQ3 results (run 9 Dec 2026, AWS EC2 t3.large; code/rq3.py, reusing rq1.py and rq2.py)
 
 ## Part A: do tools agree once the semantics are explicit?

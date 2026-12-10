@@ -1,6 +1,6 @@
-# Relationship semantics in semantic layers
+| `results/v2/` | The files behind every number in the paper: NULL-safe RQ1 rerun, fan-out test, RQ2 rerun (false positives for all five checks), and the RQ3 and MetricFlow comparisons under the same comparison rule (`rq3_nullsafe.json`, `mf_results_nullsafe.json`). Files directly in `results/` are the first run, kept as a record. |# Relationship semantics in semantic layers
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25028948.svg)](https://doi.org/10.5281/zenodo.25028948)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25028948.svg)](https://doi.org/10.5281/zenodo.25028948) (concept DOI, always the latest version; the paper cites the v1.1.1 version DOI 10.5281/zenodo.25073750)
 
 Code, vocabulary and results for the paper *Beyond Cardinality: Aggregation Semantics of Relationships in
 Semantic Layers* (submitted to the ESWC 2027 In-Use track).
@@ -47,9 +47,11 @@ PATH=$PWD/.mfvenv/bin:$PATH bash code/mf_run.sh  # results/mf_out/
 
 .venv/bin/python code/rq1_nullsafe.py tpcds_sf1.duckdb results/v2
 .venv/bin/python code/fanout_test.py tpcds_sf1.duckdb results/v2
+.venv/bin/python code/rq2.py tpcds_sf1.duckdb results/v2
+.venv/bin/python code/rq3_nullsafe.py tpcds_sf1.duckdb results/v2   # after mf_run.sh
 
-# Converter demo: export the five tables to parquet, then run both engines
-mkdir -p parquet && .venv/bin/python -c "import duckdb; c=duckdb.connect('tpcds_sf1.duckdb', read_only=True); [c.execute(f\"copy {t} to 'parquet/{t}.parquet' (format parquet)\") for t in ['store_sales','store','date_dim','customer','item']]"
+# Converter demo: export the six tables to parquet, then run both engines
+mkdir -p parquet && .venv/bin/python -c "import duckdb; c=duckdb.connect('tpcds_sf1.duckdb', read_only=True); [c.execute(f\"copy {t} to 'parquet/{t}.parquet' (format parquet)\") for t in ['store_sales','store','date_dim','customer','item','store_returns']]"
 python -m venv .malvenv && .malvenv/bin/pip install -r requirements-malloy.txt
 PY=$PWD/.venv/bin/python MF_BIN=$PWD/.mfvenv/bin MALLOY_PY=$PWD/.malvenv/bin/python demo/run_demo.sh $PWD/parquet
 ```

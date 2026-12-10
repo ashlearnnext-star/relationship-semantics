@@ -1,0 +1,348 @@
+{
+ "M1_total_sales|total": {
+  "status": "ok",
+  "groups": 1,
+  "matches": [
+   "inner/flat/needed",
+   "inner/safe/needed",
+   "left/flat/needed",
+   "left/flat/all",
+   "left/safe/needed",
+   "left/safe/all"
+  ],
+  "matches_reference": true
+ },
+ "M1_total_sales|year": {
+  "status": "ok",
+  "groups": 7,
+  "matches": [
+   "left/flat/needed",
+   "left/flat/all",
+   "left/safe/needed",
+   "left/safe/all"
+  ],
+  "matches_reference": true
+ },
+ "M1_total_sales|country": {
+  "status": "ok",
+  "groups": 212,
+  "matches": [
+   "left/flat/needed",
+   "left/flat/all",
+   "left/safe/needed",
+   "left/safe/all"
+  ],
+  "matches_reference": true
+ },
+ "M1_total_sales|category": {
+  "status": "ok",
+  "groups": 11,
+  "matches": [
+   "inner/flat/needed",
+   "inner/safe/needed",
+   "left/flat/needed",
+   "left/flat/all",
+   "left/safe/needed",
+   "left/safe/all"
+  ],
+  "matches_reference": true
+ },
+ "M1_total_sales|state": {
+  "status": "ok",
+  "groups": 2,
+  "matches": [
+   "left/flat/needed",
+   "left/flat/all",
+   "left/safe/needed",
+   "left/safe/all"
+  ],
+  "matches_reference": true
+ },
+ "M1_total_sales|year_category": {
+  "status": "ok",
+  "groups": 77,
+  "matches": [
+   "left/flat/needed",
+   "left/flat/all",
+   "left/safe/needed",
+   "left/safe/all"
+  ],
+  "matches_reference": true
+ },
+ "M2_total_profit|total": {
+  "status": "ok",
+  "groups": 1,
+  "matches": [
+   "inner/flat/needed",
+   "inner/safe/needed",
+   "left/flat/needed",
+   "left/flat/all",
+   "left/safe/needed",
+   "left/safe/all"
+  ],
+  "matches_reference": true
+ },
+ "M2_total_profit|year": {
+  "status": "ok",
+  "groups": 7,
+  "matches": [
+   "left/flat/needed",
+   "left/flat/all",
+   "left/safe/needed",
+   "left/safe/all"
+  ],
+  "matches_reference": true
+ },
+ "M2_total_profit|country": {
+  "status": "ok",
+  "groups": 212,
+  "matches": [
+   "left/flat/needed",
+   "left/flat/all",
+   "left/safe/needed",
+   "left/safe/all"
+  ],
+  "matches_reference": true
+ },
+ "M2_total_profit|category": {
+  "status": "ok",
+  "groups": 11,
+  "matches": [
+   "inner/flat/needed",
+   "inner/safe/needed",
+   "left/flat/needed",
+   "left/flat/all",
+   "left/safe/needed",
+   "left/safe/all"
+  ],
+  "matches_reference": true
+ },
+ "M2_total_profit|state": {
+  "status": "ok",
+  "groups": 2,
+  "matches": [
+   "left/flat/needed",
+   "left/flat/all",
+   "left/safe/needed",
+   "left/safe/all"
+  ],
+  "matches_reference": true
+ },
+ "M2_total_profit|year_category": {
+  "status": "ok",
+  "groups": 77,
+  "matches": [
+   "left/flat/needed",
+   "left/flat/all",
+   "left/safe/needed",
+   "left/safe/all"
+  ],
+  "matches_reference": true
+ },
+ "M3_customer_lifetime_value|total": {
+  "status": "ok",
+  "groups": 1,
+  "matches": [
+   "left/flat/needed",
+   "left/flat/all",
+   "left/safe/needed",
+   "left/safe/all"
+  ],
+  "matches_reference": true
+ },
+ "M3_customer_lifetime_value|year": {
+  "status": "ok",
+  "groups": 7,
+  "matches": [
+   "left/flat/needed",
+   "left/flat/all",
+   "left/safe/needed",
+   "left/safe/all"
+  ],
+  "matches_reference": true
+ },
+ "M3_customer_lifetime_value|country": {
+  "status": "ok",
+  "groups": 212,
+  "matches": [
+   "left/flat/needed",
+   "left/flat/all",
+   "left/safe/needed",
+   "left/safe/all"
+  ],
+  "matches_reference": true
+ },
+ "M3_customer_lifetime_value|category": {
+  "status": "ok",
+  "groups": 11,
+  "matches": [
+   "left/flat/needed",
+   "left/flat/all",
+   "left/safe/needed",
+   "left/safe/all"
+  ],
+  "matches_reference": true
+ },
+ "M3_customer_lifetime_value|state": {
+  "status": "ok",
+  "groups": 2,
+  "matches": [
+   "left/flat/needed",
+   "left/flat/all",
+   "left/safe/needed",
+   "left/safe/all"
+  ],
+  "matches_reference": true
+ },
+ "M3_customer_lifetime_value|year_category": {
+  "status": "ok",
+  "groups": 77,
+  "matches": [
+   "left/flat/needed",
+   "left/flat/all",
+   "left/safe/needed",
+   "left/safe/all"
+  ],
+  "matches_reference": true
+ },
+ "M4_store_productivity|total": {
+  "status": "ok",
+  "groups": 1,
+  "matches": [],
+  "matches_reference": false
+ },
+ "M4_store_productivity|year": {
+  "status": "refused",
+  "message": "    https://github.com/dbt-labs/metricflow/issues"
+ },
+ "M4_store_productivity|country": {
+  "status": "refused",
+  "message": "    https://github.com/dbt-labs/metricflow/issues"
+ },
+ "M4_store_productivity|category": {
+  "status": "refused",
+  "message": "    https://github.com/dbt-labs/metricflow/issues"
+ },
+ "M4_store_productivity|state": {
+  "status": "ok",
+  "groups": 2,
+  "matches": [],
+  "matches_reference": false
+ },
+ "M4_store_productivity|year_category": {
+  "status": "refused",
+  "message": "    https://github.com/dbt-labs/metricflow/issues"
+ },
+ "M5_total_returns|total": {
+  "status": "ok",
+  "groups": 1,
+  "matches": [
+   "inner/safe/needed",
+   "left/safe/needed",
+   "left/safe/all"
+  ],
+  "matches_reference": true
+ },
+ "M5_total_returns|year": {
+  "status": "ok",
+  "groups": 7,
+  "matches": [
+   "left/safe/needed",
+   "left/safe/all"
+  ],
+  "matches_reference": true
+ },
+ "M5_total_returns|country": {
+  "status": "ok",
+  "groups": 212,
+  "matches": [
+   "left/safe/needed",
+   "left/safe/all"
+  ],
+  "matches_reference": true
+ },
+ "M5_total_returns|category": {
+  "status": "ok",
+  "groups": 11,
+  "matches": [
+   "inner/safe/needed",
+   "left/safe/needed",
+   "left/safe/all"
+  ],
+  "matches_reference": true
+ },
+ "M5_total_returns|state": {
+  "status": "ok",
+  "groups": 2,
+  "matches": [
+   "left/safe/needed",
+   "left/safe/all"
+  ],
+  "matches_reference": true
+ },
+ "M5_total_returns|year_category": {
+  "status": "ok",
+  "groups": 77,
+  "matches": [
+   "left/safe/needed",
+   "left/safe/all"
+  ],
+  "matches_reference": true
+ },
+ "M6_net_sales|total": {
+  "status": "ok",
+  "groups": 1,
+  "matches": [
+   "inner/safe/needed",
+   "left/safe/needed",
+   "left/safe/all"
+  ],
+  "matches_reference": true
+ },
+ "M6_net_sales|year": {
+  "status": "ok",
+  "groups": 7,
+  "matches": [
+   "left/safe/needed",
+   "left/safe/all"
+  ],
+  "matches_reference": true
+ },
+ "M6_net_sales|country": {
+  "status": "ok",
+  "groups": 212,
+  "matches": [
+   "left/safe/needed",
+   "left/safe/all"
+  ],
+  "matches_reference": true
+ },
+ "M6_net_sales|category": {
+  "status": "ok",
+  "groups": 11,
+  "matches": [
+   "inner/safe/needed",
+   "left/safe/needed",
+   "left/safe/all"
+  ],
+  "matches_reference": true
+ },
+ "M6_net_sales|state": {
+  "status": "ok",
+  "groups": 2,
+  "matches": [
+   "left/safe/needed",
+   "left/safe/all"
+  ],
+  "matches_reference": true
+ },
+ "M6_net_sales|year_category": {
+  "status": "ok",
+  "groups": 77,
+  "matches": [
+   "left/safe/needed",
+   "left/safe/all"
+  ],
+  "matches_reference": true
+ }
+}

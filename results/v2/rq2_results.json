@@ -1,0 +1,44 @@
+{
+ "sales_rows": 5000,
+ "triples": 33105,
+ "shacl_seconds": 2.1,
+ "conforms": false,
+ "planted_or_natural": {
+  "missing_customer": 213,
+  "missing_store": 226,
+  "orphan_customer": 25,
+  "duplicate_customer": 10,
+  "duplicate_store": 1
+ },
+ "shacl_results_by_message": {
+  "R2/R6: store key not unique (two rows share it)": 1,
+  "R1: no customer (row would be dropped by an inner join)": 213,
+  "R1/R6: customer key matches no customer": 25,
+  "R1: no store (row would be dropped by an inner join)": 226,
+  "R2/R6: customer key not unique (two rows share it)": 10
+ },
+ "detected": {
+  "missing_customer": 213,
+  "missing_store": 226,
+  "orphan_customer": 25,
+  "duplicate_customer": 10,
+  "duplicate_store": 1
+ },
+ "false_positives": {
+  "missing_customer": 0,
+  "missing_store": 0,
+  "orphan_customer": 0,
+  "duplicate_customer": 0,
+  "duplicate_store": 0
+ },
+ "owl_rl": {
+  "customers_typed_before_reasoning": 4632,
+  "sameAs_between_different_literals": 42,
+  "triples_before": 33123,
+  "triples_after": 62380,
+  "seconds": 18.8,
+  "error_markers": 0,
+  "error_examples": [],
+  "customers_typed_after_reasoning": 4657
+ }
+}

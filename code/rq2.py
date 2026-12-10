@@ -158,8 +158,11 @@ def main():
         "duplicate_store": len({str(EX[f"store/{k}"]) for k in truth["duplicate_store"]} & m("R2/R6: store key")),
     }
     res["false_positives"] = {
+        "missing_customer": len(m("R1: no customer") - {sale(i) for i in truth["missing_customer"]}),
+        "missing_store": len(m("R1: no store") - {sale(i) for i in truth["missing_store"]}),
         "orphan_customer": len(m("R1/R6: customer key") - {sale(i) for i in truth["orphan_customer"]}),
         "duplicate_customer": len(m("R2/R6: customer key") - {str(EX[f"customer/{k}"]) for k in truth["duplicate_customer"]}),
+        "duplicate_store": len(m("R2/R6: store key") - {str(EX[f"store/{k}"]) for k in truth["duplicate_store"]}),
     }
     res["owl_rl"] = owl_check(g)
     with open(f"{OUT}/rq2_results.json", "w") as f:

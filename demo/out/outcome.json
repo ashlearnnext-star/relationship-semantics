@@ -1,0 +1,262 @@
+{
+ "toy_referenced": {
+  "shacl_conforms": true,
+  "convert_exit": 0,
+  "targets": {
+   "metricflow": {
+    "status": "unsupported",
+    "gaps": [
+     {
+      "subject": "employees",
+      "statement": "rs:memberScope rs:ReferencedMembers",
+      "reason": "MetricFlow sums a measure of a dimension's semantic model over all of its rows; it has no setting that restricts it to the rows the facts reference."
+     }
+    ]
+   },
+   "malloy": {
+    "status": "executed",
+    "per_grouping": {
+     "total": {
+      "status": "ok",
+      "compare": {
+       "groups": 1,
+       "missing": 0,
+       "extra": 0,
+       "value_differs": 0,
+       "match": true
+      },
+      "value_total": 120.0,
+      "ref_total": 120.0
+     },
+     "state": {
+      "status": "ok",
+      "compare": {
+       "groups": 2,
+       "missing": 0,
+       "extra": 0,
+       "value_differs": 0,
+       "match": true
+      },
+      "value_total": null,
+      "ref_total": null
+     }
+    }
+   }
+  }
+ },
+ "toy_all": {
+  "shacl_conforms": true,
+  "convert_exit": 0,
+  "targets": {
+   "metricflow": {
+    "status": "executed",
+    "per_grouping": {
+     "total": {
+      "status": "ok",
+      "compare": {
+       "groups": 1,
+       "missing": 0,
+       "extra": 0,
+       "value_differs": 0,
+       "match": true
+      },
+      "value_total": 30.0,
+      "ref_total": 30.0
+     },
+     "state": {
+      "status": "ok",
+      "compare": {
+       "groups": 3,
+       "missing": 0,
+       "extra": 0,
+       "value_differs": 0,
+       "match": true
+      },
+      "value_total": null,
+      "ref_total": null
+     }
+    }
+   },
+   "malloy": {
+    "status": "unsupported",
+    "gaps": [
+     {
+      "subject": "employees",
+      "statement": "rs:memberScope rs:AllMembers",
+      "reason": "Summing over all members needs a Malloy source based on the dimension, which drops fact rows without a matching dimension row; the relationship states rs:Retain."
+     }
+    ]
+   }
+  }
+ },
+ "toy_no_memberscope": {
+  "shacl_conforms": false,
+  "convert_exit": 2,
+  "targets": {},
+  "shacl_messages": [
+   "Measure is stored on the one side of a many-to-one relationship and used with a measure of the many side, but does not state rs:memberScope."
+  ]
+ },
+ "toy_no_fanout": {
+  "shacl_conforms": false,
+  "convert_exit": 2,
+  "targets": {},
+  "shacl_messages": [
+   "Metric combines measures of different datasets but does not state rs:fanOut."
+  ]
+ },
+ "tpcds_referenced": {
+  "shacl_conforms": true,
+  "convert_exit": 0,
+  "targets": {
+   "metricflow": {
+    "status": "unsupported",
+    "gaps": [
+     {
+      "subject": "employees",
+      "statement": "rs:memberScope rs:ReferencedMembers",
+      "reason": "MetricFlow sums a measure of a dimension's semantic model over all of its rows; it has no setting that restricts it to the rows the facts reference."
+     }
+    ]
+   },
+   "malloy": {
+    "status": "executed",
+    "per_grouping": {
+     "total": {
+      "status": "ok",
+      "compare": {
+       "groups": 1,
+       "missing": 0,
+       "extra": 0,
+       "value_differs": 0,
+       "match": true
+      },
+      "value_total": 3356167.5041581634,
+      "ref_total": 3356167.5041581634
+     },
+     "year": {
+      "status": "ok",
+      "compare": {
+       "groups": 7,
+       "missing": 0,
+       "extra": 0,
+       "value_differs": 0,
+       "match": true
+      },
+      "value_total": null,
+      "ref_total": null
+     },
+     "country": {
+      "status": "ok",
+      "compare": {
+       "groups": 212,
+       "missing": 0,
+       "extra": 0,
+       "value_differs": 0,
+       "match": true
+      },
+      "value_total": null,
+      "ref_total": null
+     },
+     "category": {
+      "status": "ok",
+      "compare": {
+       "groups": 11,
+       "missing": 0,
+       "extra": 0,
+       "value_differs": 0,
+       "match": true
+      },
+      "value_total": null,
+      "ref_total": null
+     },
+     "state": {
+      "status": "ok",
+      "compare": {
+       "groups": 2,
+       "missing": 0,
+       "extra": 0,
+       "value_differs": 0,
+       "match": true
+      },
+      "value_total": null,
+      "ref_total": null
+     },
+     "year_category": {
+      "status": "ok",
+      "compare": {
+       "groups": 77,
+       "missing": 0,
+       "extra": 0,
+       "value_differs": 0,
+       "match": true
+      },
+      "value_total": null,
+      "ref_total": null
+     }
+    }
+   }
+  }
+ },
+ "tpcds_all": {
+  "shacl_conforms": true,
+  "convert_exit": 0,
+  "targets": {
+   "metricflow": {
+    "status": "executed",
+    "per_grouping": {
+     "total": {
+      "status": "ok",
+      "compare": {
+       "groups": 1,
+       "missing": 0,
+       "extra": 0,
+       "value_differs": 0,
+       "match": true
+      },
+      "value_total": 1654864.98318239,
+      "ref_total": 1654864.98318239
+     },
+     "year": {
+      "status": "refused",
+      "message": "* No valid join paths exist from the measure to the group-by-item."
+     },
+     "country": {
+      "status": "refused",
+      "message": "* No valid join paths exist from the measure to the group-by-item."
+     },
+     "category": {
+      "status": "refused",
+      "message": "* No valid join paths exist from the measure to the group-by-item."
+     },
+     "state": {
+      "status": "ok",
+      "compare": {
+       "groups": 2,
+       "missing": 0,
+       "extra": 0,
+       "value_differs": 0,
+       "match": true
+      },
+      "value_total": null,
+      "ref_total": null
+     },
+     "year_category": {
+      "status": "refused",
+      "message": "* No valid join paths exist from the measure to the group-by-item."
+     }
+    }
+   },
+   "malloy": {
+    "status": "unsupported",
+    "gaps": [
+     {
+      "subject": "employees",
+      "statement": "rs:memberScope rs:AllMembers",
+      "reason": "Summing over all members needs a Malloy source based on the dimension, which drops fact rows without a matching dimension row; the relationship states rs:Retain."
+     }
+    ]
+   }
+  }
+ }
+}

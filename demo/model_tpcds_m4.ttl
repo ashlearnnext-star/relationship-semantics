@@ -1,0 +1,23 @@
+# TPC-DS store productivity (M4, Ossie's public example model) with the statements of the reference profile.
+@prefix rs: <https://example.org/relsem#> .
+@prefix :   <https://example.org/tpcds#> .
+
+:store_sales a rs:Dataset ; rs:table "store_sales" .
+:store a rs:Dataset ; rs:table "store" ; rs:key "s_store_sk" ; rs:attribute "s_state" .
+:date_dim a rs:Dataset ; rs:table "date_dim" ; rs:key "d_date_sk" ; rs:attribute "d_year" .
+:customer a rs:Dataset ; rs:table "customer" ; rs:key "c_customer_sk" ; rs:attribute "c_birth_country" .
+:item a rs:Dataset ; rs:table "item" ; rs:key "i_item_sk" ; rs:attribute "i_category" .
+
+:sales_store a rs:Relationship ; rs:from :store_sales ; rs:to :store ; rs:fromKey "ss_store_sk" ; rs:toKey "s_store_sk" ;
+  rs:cardinality rs:ManyToOne ; rs:unmatchedRows rs:Retain ; rs:joinScope rs:WhenReferenced ; rs:traversal rs:Forward .
+:sales_date a rs:Relationship ; rs:from :store_sales ; rs:to :date_dim ; rs:fromKey "ss_sold_date_sk" ; rs:toKey "d_date_sk" ;
+  rs:cardinality rs:ManyToOne ; rs:unmatchedRows rs:Retain ; rs:joinScope rs:WhenReferenced ; rs:traversal rs:Forward .
+:sales_customer a rs:Relationship ; rs:from :store_sales ; rs:to :customer ; rs:fromKey "ss_customer_sk" ; rs:toKey "c_customer_sk" ;
+  rs:cardinality rs:ManyToOne ; rs:unmatchedRows rs:Retain ; rs:joinScope rs:WhenReferenced ; rs:traversal rs:Forward .
+:sales_item a rs:Relationship ; rs:from :store_sales ; rs:to :item ; rs:fromKey "ss_item_sk" ; rs:toKey "i_item_sk" ;
+  rs:cardinality rs:ManyToOne ; rs:unmatchedRows rs:Retain ; rs:joinScope rs:WhenReferenced ; rs:traversal rs:Forward .
+
+:sales a rs:Measure ; rs:dataset :store_sales ; rs:column "ss_ext_sales_price" ; rs:aggregation rs:Sum .
+:employees a rs:Measure ; rs:dataset :store ; rs:column "s_number_employees" ; rs:aggregation rs:Sum ;
+  rs:memberScope rs:ReferencedMembers .
+:productivity a rs:Metric ; rs:numerator :sales ; rs:denominator :employees ; rs:fanOut rs:GrainSafe .

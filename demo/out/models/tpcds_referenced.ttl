@@ -1,0 +1,82 @@
+@prefix : <https://example.org/tpcds#> .
+@prefix rs: <https://example.org/relsem#> .
+
+:productivity a rs:Metric ;
+    rs:denominator :employees ;
+    rs:fanOut rs:GrainSafe ;
+    rs:numerator :sales .
+
+:sales_customer a rs:Relationship ;
+    rs:cardinality rs:ManyToOne ;
+    rs:from :store_sales ;
+    rs:fromKey "ss_customer_sk" ;
+    rs:joinScope rs:WhenReferenced ;
+    rs:to :customer ;
+    rs:toKey "c_customer_sk" ;
+    rs:traversal rs:Forward ;
+    rs:unmatchedRows rs:Retain .
+
+:sales_date a rs:Relationship ;
+    rs:cardinality rs:ManyToOne ;
+    rs:from :store_sales ;
+    rs:fromKey "ss_sold_date_sk" ;
+    rs:joinScope rs:WhenReferenced ;
+    rs:to :date_dim ;
+    rs:toKey "d_date_sk" ;
+    rs:traversal rs:Forward ;
+    rs:unmatchedRows rs:Retain .
+
+:sales_item a rs:Relationship ;
+    rs:cardinality rs:ManyToOne ;
+    rs:from :store_sales ;
+    rs:fromKey "ss_item_sk" ;
+    rs:joinScope rs:WhenReferenced ;
+    rs:to :item ;
+    rs:toKey "i_item_sk" ;
+    rs:traversal rs:Forward ;
+    rs:unmatchedRows rs:Retain .
+
+:sales_store a rs:Relationship ;
+    rs:cardinality rs:ManyToOne ;
+    rs:from :store_sales ;
+    rs:fromKey "ss_store_sk" ;
+    rs:joinScope rs:WhenReferenced ;
+    rs:to :store ;
+    rs:toKey "s_store_sk" ;
+    rs:traversal rs:Forward ;
+    rs:unmatchedRows rs:Retain .
+
+:customer a rs:Dataset ;
+    rs:attribute "c_birth_country" ;
+    rs:key "c_customer_sk" ;
+    rs:table "customer" .
+
+:date_dim a rs:Dataset ;
+    rs:attribute "d_year" ;
+    rs:key "d_date_sk" ;
+    rs:table "date_dim" .
+
+:employees a rs:Measure ;
+    rs:aggregation rs:Sum ;
+    rs:column "s_number_employees" ;
+    rs:dataset :store ;
+    rs:memberScope rs:ReferencedMembers .
+
+:item a rs:Dataset ;
+    rs:attribute "i_category" ;
+    rs:key "i_item_sk" ;
+    rs:table "item" .
+
+:sales a rs:Measure ;
+    rs:aggregation rs:Sum ;
+    rs:column "ss_ext_sales_price" ;
+    rs:dataset :store_sales .
+
+:store a rs:Dataset ;
+    rs:attribute "s_state" ;
+    rs:key "s_store_sk" ;
+    rs:table "store" .
+
+:store_sales a rs:Dataset ;
+    rs:table "store_sales" .
+

@@ -1,0 +1,96 @@
+{
+ "per_interpretation": {
+  "inner/flat/needed": {
+   "divergent_queries": 32,
+   "by_metric": {
+    "M1_total_sales": 4,
+    "M2_total_profit": 4,
+    "M3_customer_lifetime_value": 6,
+    "M4_store_productivity": 6,
+    "M5_total_returns": 6,
+    "M6_net_sales": 6
+   }
+  },
+  "inner/flat/all": {
+   "divergent_queries": 36,
+   "by_metric": {
+    "M1_total_sales": 6,
+    "M2_total_profit": 6,
+    "M3_customer_lifetime_value": 6,
+    "M4_store_productivity": 6,
+    "M5_total_returns": 6,
+    "M6_net_sales": 6
+   }
+  },
+  "inner/safe/needed": {
+   "divergent_queries": 28,
+   "by_metric": {
+    "M1_total_sales": 4,
+    "M2_total_profit": 4,
+    "M3_customer_lifetime_value": 6,
+    "M4_store_productivity": 6,
+    "M5_total_returns": 4,
+    "M6_net_sales": 4
+   }
+  },
+  "inner/safe/all": {
+   "divergent_queries": 36,
+   "by_metric": {
+    "M1_total_sales": 6,
+    "M2_total_profit": 6,
+    "M3_customer_lifetime_value": 6,
+    "M4_store_productivity": 6,
+    "M5_total_returns": 6,
+    "M6_net_sales": 6
+   }
+  },
+  "left/flat/needed": {
+   "divergent_queries": 18,
+   "by_metric": {
+    "M1_total_sales": 0,
+    "M2_total_profit": 0,
+    "M3_customer_lifetime_value": 0,
+    "M4_store_productivity": 6,
+    "M5_total_returns": 6,
+    "M6_net_sales": 6
+   }
+  },
+  "left/flat/all": {
+   "divergent_queries": 18,
+   "by_metric": {
+    "M1_total_sales": 0,
+    "M2_total_profit": 0,
+    "M3_customer_lifetime_value": 0,
+    "M4_store_productivity": 6,
+    "M5_total_returns": 6,
+    "M6_net_sales": 6
+   }
+  },
+  "left/safe/all": {
+   "divergent_queries": 0,
+   "by_metric": {
+    "M1_total_sales": 0,
+    "M2_total_profit": 0,
+    "M3_customer_lifetime_value": 0,
+    "M4_store_productivity": 0,
+    "M5_total_returns": 0,
+    "M6_net_sales": 0
+   }
+  }
+ },
+ "total_divergent_pairs": 168,
+ "group_set_only_pairs": 19,
+ "null_mismatch_pairs": 0,
+ "zero_ref_pairs": 0,
+ "queries_divergent_under_some": 36,
+ "largest_ratio": {
+  "metric": "M4_store_productivity",
+  "grouping": "total",
+  "J": "inner",
+  "A": "flat",
+  "E": "needed",
+  "max_ratio": 2.129743906344133e-06,
+  "max_ratio_group": "(total)"
+ },
+ "named_products_defaults_divergent_queries": 18
+}

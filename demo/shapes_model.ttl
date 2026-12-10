@@ -1,0 +1,32 @@
+# SHACL shapes on the semantic model itself (not on the data): a model that leaves a decision open fails.
+@prefix rs:   <https://example.org/relsem#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rsh:  <https://example.org/relsem-shapes#> .
+
+rsh: a owl:Ontology ; sh:declare [ sh:prefix "rs" ; sh:namespace "https://example.org/relsem#"^^xsd:anyURI ] .
+
+rsh:RelationshipShape a sh:NodeShape ; sh:targetClass rs:Relationship ;
+  sh:property [ sh:path rs:from ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path rs:to ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path rs:cardinality ; sh:minCount 1 ; sh:maxCount 1 ;
+                sh:message "Relationship does not state its cardinality." ] ;
+  sh:property [ sh:path rs:unmatchedRows ; sh:minCount 1 ; sh:maxCount 1 ;
+                sh:message "Relationship does not state what happens to rows without a match (rs:unmatchedRows)." ] .
+
+rsh:MetricShape a sh:NodeShape ; sh:targetClass rs:Metric ;
+  sh:sparql [ sh:prefixes rsh: ;
+    sh:message "Metric combines measures of different datasets but does not state rs:fanOut." ;
+    sh:select """SELECT $this WHERE {
+        $this rs:numerator/rs:dataset ?a ; rs:denominator/rs:dataset ?b . FILTER (?a != ?b)
+        FILTER NOT EXISTS { $this rs:fanOut ?f } }""" ] .
+
+rsh:MeasureShape a sh:NodeShape ; sh:targetClass rs:Measure ;
+  sh:sparql [ sh:prefixes rsh: ;
+    sh:message "Measure is stored on the one side of a many-to-one relationship and used with a measure of the many side, but does not state rs:memberScope." ;
+    sh:select """SELECT $this WHERE {
+        $this rs:dataset ?dim .
+        ?r rs:to ?dim ; rs:from ?fact ; rs:cardinality rs:ManyToOne .
+        ?m (rs:numerator|rs:denominator) $this ; (rs:numerator|rs:denominator)/rs:dataset ?fact .
+        FILTER NOT EXISTS { $this rs:memberScope ?s } }""" ] .

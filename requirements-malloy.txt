@@ -1,0 +1,4 @@
+# Converter demo, Malloy target (version used for the paper run)
+malloy==2024.1096
+numpy
+pandas

@@ -1,0 +1,39 @@
+models:
+  - name: metricflow_time_spine
+    time_spine: {standard_granularity_column: date_day}
+    columns: [{name: date_day, granularity: day}]
+
+semantic_models:
+  - name: customer
+    model: ref('customer')
+    defaults: {agg_time_dimension: rs_time}
+    entities: [{name: customer, type: primary, expr: c_customer_sk}]
+    dimensions: [{name: c_birth_country, type: categorical}, {name: rs_time, type: time, expr: "cast('2000-01-01' as date)", type_params: {time_granularity: day}}]
+  - name: date_dim
+    model: ref('date_dim')
+    defaults: {agg_time_dimension: rs_time}
+    entities: [{name: date_dim, type: primary, expr: d_date_sk}]
+    dimensions: [{name: d_year, type: categorical}, {name: rs_time, type: time, expr: "cast('2000-01-01' as date)", type_params: {time_granularity: day}}]
+  - name: item
+    model: ref('item')
+    defaults: {agg_time_dimension: rs_time}
+    entities: [{name: item, type: primary, expr: i_item_sk}]
+    dimensions: [{name: i_category, type: categorical}, {name: rs_time, type: time, expr: "cast('2000-01-01' as date)", type_params: {time_granularity: day}}]
+  - name: store
+    model: ref('store')
+    defaults: {agg_time_dimension: rs_time}
+    entities: [{name: store, type: primary, expr: s_store_sk}]
+    dimensions: [{name: s_state, type: categorical}, {name: rs_time, type: time, expr: "cast('2000-01-01' as date)", type_params: {time_granularity: day}}]
+    measures: [{name: employees_measure, agg: sum, expr: s_number_employees}]
+  - name: store_sales
+    model: ref('store_sales')
+    defaults: {agg_time_dimension: rs_time}
+    primary_entity: store_sales_row
+    entities: [{name: customer, type: foreign, expr: ss_customer_sk}, {name: date_dim, type: foreign, expr: ss_sold_date_sk}, {name: item, type: foreign, expr: ss_item_sk}, {name: store, type: foreign, expr: ss_store_sk}]
+    dimensions: [{name: rs_time, type: time, expr: "cast('2000-01-01' as date)", type_params: {time_granularity: day}}]
+    measures: [{name: sales_measure, agg: sum, expr: ss_ext_sales_price}]
+
+metrics:
+  - {name: employees, type: simple, type_params: {measure: employees_measure}}
+  - {name: sales, type: simple, type_params: {measure: sales_measure}}
+  - {name: productivity, type: ratio, type_params: {numerator: sales, denominator: employees}}

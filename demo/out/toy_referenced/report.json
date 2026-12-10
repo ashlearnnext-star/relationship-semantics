@@ -1,0 +1,20 @@
+{
+ "model": "toy_referenced.ttl",
+ "shacl_conforms": true,
+ "targets": {
+  "metricflow": {
+   "status": "unsupported",
+   "gaps": [
+    {
+     "subject": "employees",
+     "statement": "rs:memberScope rs:ReferencedMembers",
+     "reason": "MetricFlow sums a measure of a dimension's semantic model over all of its rows; it has no setting that restricts it to the rows the facts reference."
+    }
+   ]
+  },
+  "malloy": {
+   "status": "emitted",
+   "path": "/opt/bonview/eswc/repo/demo/out/toy_referenced/malloy/model.malloy"
+  }
+ }
+}

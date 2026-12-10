@@ -1,0 +1,8 @@
+source: store is duckdb.table('store.parquet') extend { primary_key: s_store_sk }
+source: store_sales is duckdb.table('store_sales.parquet') extend {
+  join_one: store with ss_store_sk
+  measure:
+    employees is store.s_number_employees.sum()
+    sales is ss_ext_sales_price.sum()
+    productivity is pick sales / employees when employees != 0 else null
+}

@@ -1,0 +1,24 @@
+{
+ "returns_rows_with_customer": 277776,
+ "A_returns_counted_once": 265894643.73,
+ "B_left_join_through_customer": 9830142415.44,
+ "B_left_rows": 10278699,
+ "B_inner_join_through_customer": 9824841785.82,
+ "B_inner_rows": 10273295,
+ "ratio_B_left_over_A": 36.97006557763502,
+ "ratio_B_inner_over_A": 36.95013050280372,
+ "check_weighted_mean_multiplicity": 36.97006557763502,
+ "returns_whose_customer_has_no_sales": {
+  "rows": 5404,
+  "amount": 5300629.62
+ },
+ "sales_rows_per_returning_customer": {
+  "customers": 82863.0,
+  "min": 5.0,
+  "p25": 19.0,
+  "median": 29.0,
+  "p75": 41.0,
+  "max": 131.0,
+  "mean": 31.554300471863197
+ }
+}

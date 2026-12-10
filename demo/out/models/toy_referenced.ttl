@@ -1,0 +1,37 @@
+@prefix : <https://example.org/toy#> .
+@prefix rs: <https://example.org/relsem#> .
+
+:productivity a rs:Metric ;
+    rs:denominator :employees ;
+    rs:fanOut rs:GrainSafe ;
+    rs:numerator :sales .
+
+:sales_store a rs:Relationship ;
+    rs:cardinality rs:ManyToOne ;
+    rs:from :store_sales ;
+    rs:fromKey "ss_store_sk" ;
+    rs:joinScope rs:WhenReferenced ;
+    rs:to :store ;
+    rs:toKey "s_store_sk" ;
+    rs:traversal rs:Forward ;
+    rs:unmatchedRows rs:Retain .
+
+:employees a rs:Measure ;
+    rs:aggregation rs:Sum ;
+    rs:column "s_number_employees" ;
+    rs:dataset :store ;
+    rs:memberScope rs:ReferencedMembers .
+
+:sales a rs:Measure ;
+    rs:aggregation rs:Sum ;
+    rs:column "ss_ext_sales_price" ;
+    rs:dataset :store_sales .
+
+:store a rs:Dataset ;
+    rs:attribute "s_state" ;
+    rs:key "s_store_sk" ;
+    rs:table "store" .
+
+:store_sales a rs:Dataset ;
+    rs:table "store_sales" .
+

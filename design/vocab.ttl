@@ -4,6 +4,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl:  <http://www.w3.org/2002/07/owl#> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix qb4o: <http://purl.org/qb4olap/cubes#> .
 
 rs:Relationship a owl:Class ;
   rdfs:comment "A declared link between two datasets of a semantic model, by equated key columns." .
@@ -21,6 +22,11 @@ rs:cardinality a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain rs:Rel
   rdfs:range rs:Cardinality .
 rs:Cardinality a owl:Class .
 rs:ManyToOne a rs:Cardinality . rs:OneToMany a rs:Cardinality . rs:OneToOne a rs:Cardinality . rs:ManyToMany a rs:Cardinality .
+# Aligned with QB4OLAP 1.3 (http://purl.org/qb4olap/cubes), which defines the same four values for fact-level
+# (qb4o:cardinality) and roll-up (qb4o:pcCardinality) relationships.
+rs:Cardinality owl:equivalentClass qb4o:Cardinality .
+rs:ManyToOne owl:sameAs qb4o:ManyToOne . rs:OneToMany owl:sameAs qb4o:OneToMany .
+rs:OneToOne owl:sameAs qb4o:OneToOne . rs:ManyToMany owl:sameAs qb4o:ManyToMany .
 rs:measureGrain a owl:ObjectProperty ;
   rdfs:comment "The dataset whose rows a measure is aggregated over; a measure is never aggregated over the rows of a join that repeats them." .
 rs:fanOut a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:range rs:FanOutPolicy ;
@@ -46,3 +52,22 @@ rs:Always a rs:JoinScope ; rdfs:comment "Applied to every query over the dataset
 rs:traversal a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain rs:Relationship ; rdfs:range rs:Traversal .
 rs:Traversal a owl:Class .
 rs:Forward a rs:Traversal . rs:Reverse a rs:Traversal . rs:Both a rs:Traversal .
+
+# Structural terms used by the converter demo (demo/rs_convert.py, 10 Dec 2026). They describe the model the
+# statements above apply to; a semantic-layer format such as Ossie already has equivalents.
+rs:Dataset a owl:Class ; rdfs:comment "A table or view of the semantic model." .
+rs:table a owl:DatatypeProperty ; rdfs:domain rs:Dataset ; rdfs:comment "Physical table name." .
+rs:key a owl:DatatypeProperty ; rdfs:domain rs:Dataset ; rdfs:comment "Primary-key column, if the dataset has one." .
+rs:attribute a owl:DatatypeProperty ; rdfs:domain rs:Dataset ; rdfs:comment "A column a query may group by." .
+rs:from a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain rs:Relationship ; rdfs:range rs:Dataset ;
+  rdfs:comment "The many side of a many-to-one relationship." .
+rs:to a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain rs:Relationship ; rdfs:range rs:Dataset .
+rs:fromKey a owl:DatatypeProperty ; rdfs:domain rs:Relationship .
+rs:toKey a owl:DatatypeProperty ; rdfs:domain rs:Relationship .
+rs:Measure a owl:Class ; rdfs:comment "An aggregation of one column of one dataset." .
+rs:dataset a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain rs:Measure ; rdfs:range rs:Dataset .
+rs:column a owl:DatatypeProperty ; rdfs:domain rs:Measure .
+rs:aggregation a owl:ObjectProperty ; rdfs:domain rs:Measure . rs:Sum a owl:NamedIndividual .
+rs:Metric a owl:Class ; rdfs:comment "A ratio of two measures." .
+rs:numerator a owl:ObjectProperty ; rdfs:domain rs:Metric ; rdfs:range rs:Measure .
+rs:denominator a owl:ObjectProperty ; rdfs:domain rs:Metric ; rdfs:range rs:Measure .

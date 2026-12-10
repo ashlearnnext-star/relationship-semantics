@@ -1,0 +1,1 @@
+{"fact": "store_sales", "metric": "productivity", "groups": {"total": [], "year": [["date_dim", "d_year"]], "country": [["customer", "c_birth_country"]], "category": [["item", "i_category"]], "state": [["store", "s_state"]], "year_category": [["date_dim", "d_year"], ["item", "i_category"]]}}

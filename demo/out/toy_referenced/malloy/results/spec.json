@@ -1,0 +1,1 @@
+{"fact": "store_sales", "metric": "productivity", "groups": {"total": [], "state": [["store", "s_state"]]}}

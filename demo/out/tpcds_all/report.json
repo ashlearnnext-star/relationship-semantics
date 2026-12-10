@@ -1,0 +1,20 @@
+{
+ "model": "tpcds_all.ttl",
+ "shacl_conforms": true,
+ "targets": {
+  "metricflow": {
+   "status": "emitted",
+   "path": "/opt/bonview/eswc/repo/demo/out/tpcds_all/metricflow"
+  },
+  "malloy": {
+   "status": "unsupported",
+   "gaps": [
+    {
+     "subject": "employees",
+     "statement": "rs:memberScope rs:AllMembers",
+     "reason": "Summing over all members needs a Malloy source based on the dimension, which drops fact rows without a matching dimension row; the relationship states rs:Retain."
+    }
+   ]
+  }
+ }
+}

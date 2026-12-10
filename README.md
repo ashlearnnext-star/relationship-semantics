@@ -9,7 +9,8 @@ A semantic layer defines metrics once over related tables. Whether a row with an
 whether a join that repeats rows is summed twice, is usually decided by the tool that runs the query rather
 than by the model. This repository measures the effect of those decisions on TPC-DS, compares what OWL 2 and
 SHACL can express and detect, proposes a small vocabulary that states the decisions, and runs dbt MetricFlow on
-the same data.
+the same data. A converter (`demo/`) reads a model written with the vocabulary, checks it with SHACL shapes, and
+writes dbt MetricFlow and Malloy configurations or reports which statement a target cannot express.
 
 ## Contents
 
@@ -22,6 +23,10 @@ the same data.
 | `code/rq3.py` | RQ3: tool profiles with and without explicit statements; SHACL shapes generated from the statements; rerun on conforming data. |
 | `code/mf/` | dbt project with MetricFlow semantic models and metrics for the same star model. |
 | `code/mf_run.sh`, `code/mf_compare.py` | Run the 36 queries through MetricFlow and compare each result with the 8 interpretations. |
+| `code/rq1_nullsafe.py` | RQ1 rerun with a NULL-safe comparison (group-set, NULL and value differences reported separately). |
+| `code/fanout_test.py` | Controlled fan-out test: total returns counted once vs once per sale of the same customer. |
+| `demo/` | Converter from `rs:` statements to dbt MetricFlow and Malloy, model-level SHACL-SPARQL shapes, toy and TPC-DS M4 models, and the executed outcomes (`demo/out/outcome.json`). See `demo/README.md`. |
+| `results/v2/` | Outputs of the NULL-safe rerun and the fan-out test. |
 | `results/` | All raw outputs and a summary per experiment (`rq1-summary.md`, `rq2-summary.md`, `rq3-summary.md`, `mf-summary.md`). `results/mf_out/` holds MetricFlow's CSV results, generated SQL and logs. |
 
 ## Reproducing
@@ -39,6 +44,14 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 python -m venv .mfvenv && .mfvenv/bin/pip install -r requirements-mf.txt
 PATH=$PWD/.mfvenv/bin:$PATH bash code/mf_run.sh  # results/mf_out/
 .venv/bin/python code/mf_compare.py             # results/mf_results.json
+
+.venv/bin/python code/rq1_nullsafe.py tpcds_sf1.duckdb results/v2
+.venv/bin/python code/fanout_test.py tpcds_sf1.duckdb results/v2
+
+# Converter demo: export the five tables to parquet, then run both engines
+mkdir -p parquet && .venv/bin/python -c "import duckdb; c=duckdb.connect('tpcds_sf1.duckdb', read_only=True); [c.execute(f\"copy {t} to 'parquet/{t}.parquet' (format parquet)\") for t in ['store_sales','store','date_dim','customer','item']]"
+python -m venv .malvenv && .malvenv/bin/pip install -r requirements-malloy.txt
+PY=$PWD/.venv/bin/python MF_BIN=$PWD/.mfvenv/bin MALLOY_PY=$PWD/.malvenv/bin/python demo/run_demo.sh $PWD/parquet
 ```
 
 TPC-DS is a benchmark of the Transaction Processing Performance Council; the data is generated locally and is not

@@ -7,7 +7,9 @@ Steps:
   2. For each target (dbt MetricFlow, Malloy), look up every statement in the target's capability table.
      If every statement is supported, emit the configuration; otherwise emit nothing for that target and
      report which statement it cannot express and why. No target silently falls back to its default.
-  3. Write OUTDIR/report.json.
+  3. Record restrictions: queries the target is expected to refuse although the configuration is written
+     (MetricFlow and a dimension measure under rs:AllMembers).
+  4. Write OUTDIR/report.json.
 
 The capability tables record documented or observed behaviour (paper, Sect. 6 and RQ3):
   MetricFlow joins fact to dimension with left outer joins and has no inner-join setting (rs:Drop unsupported);
@@ -43,11 +45,15 @@ def load(path):
                         for p in ("cardinality", "unmatchedRows", "joinScope", "traversal")}})
     meas = {}
     for m in g.subjects(RDF.type, RS.Measure):
-        meas[local(m)] = {"dataset": local(g.value(m, RS.dataset)), "column": str(g.value(m, RS.column)),
+        meas[local(m)] = {"dataset": local(g.value(m, RS.measureGrain)), "column": str(g.value(m, RS.column)),
                           "memberScope": local(g.value(m, RS.memberScope)) if g.value(m, RS.memberScope) else None}
     mets = {}
     for m in g.subjects(RDF.type, RS.Metric):
-        mets[local(m)] = {"numerator": local(g.value(m, RS.numerator)), "denominator": local(g.value(m, RS.denominator)),
+        if g.value(m, RS.numerator) is not None:
+            kind, a, b = "ratio", g.value(m, RS.numerator), g.value(m, RS.denominator)
+        else:
+            kind, a, b = "difference", g.value(m, RS.minuend), g.value(m, RS.subtrahend)
+        mets[local(m)] = {"kind": kind, "a": local(a), "b": local(b),
                           "fanOut": local(g.value(m, RS.fanOut)) if g.value(m, RS.fanOut) else None}
     return g, {"datasets": ds, "relationships": rels, "measures": meas, "metrics": mets}
 
@@ -102,6 +108,32 @@ def malloy_caps(m):
     return cap
 
 
+def facts(m):
+    return sorted({r["from"] for r in m["relationships"]})
+
+
+def structural_gaps(m, target):
+    """Model structures a target cannot express, independent of the statements."""
+    if target == "malloy" and len(facts(m)) > 1:
+        return [{"subject": k, "statement": "metric over two fact datasets",
+                 "reason": "A Malloy source has one base table; a metric over two facts grouped by shared dimensions "
+                           "needs a dimension reached from both, which this converter does not build."}
+                for k, v in m["metrics"].items() if m["measures"][v["a"]]["dataset"] != m["measures"][v["b"]]["dataset"]]
+    return []
+
+
+def restrictions(m, target):
+    """Queries a target is expected to refuse although the configuration is written."""
+    out = []
+    if target == "metricflow":
+        for k, v in m["measures"].items():
+            if v["memberScope"] == "AllMembers":
+                out.append({"subject": k, "group_by_only": [v["dataset"]],
+                            "reason": "MetricFlow reaches no other dimension from a measure on a dimension's semantic "
+                                      "model, because the path would cross a one-to-many relationship."})
+    return out
+
+
 def unsupported(m, cap):
     out = []
     for s, t, v in statements(m):
@@ -150,7 +182,11 @@ def emit_metricflow(m, data_dir, outdir):
     for k in m["measures"]:
         y.append(f"  - {{name: {k}, type: simple, type_params: {{measure: {k}_measure}}}}")
     for k, v in m["metrics"].items():
-        y.append(f"  - {{name: {k}, type: ratio, type_params: {{numerator: {v['numerator']}, denominator: {v['denominator']}}}}}")
+        if v["kind"] == "ratio":
+            y.append(f"  - {{name: {k}, type: ratio, type_params: {{numerator: {v['a']}, denominator: {v['b']}}}}}")
+        else:
+            y.append(f"  - {{name: {k}, type: derived, type_params: {{expr: {v['a']} - {v['b']}, "
+                     f"metrics: [{{name: {v['a']}}}, {{name: {v['b']}}}]}}}}")
     with open(os.path.join(d, "models", "semantic.yml"), "w") as f:
         f.write("\n".join(y) + "\n")
     return d
@@ -160,12 +196,12 @@ def emit_malloy(m, outdir):
     """Source based on the fact dataset; dimensions joined join_one; dimension measures by symmetric aggregates."""
     d = os.path.join(outdir, "malloy")
     os.makedirs(d, exist_ok=True)
-    facts = {r["from"] for r in m["relationships"]}
+    fs = set(facts(m))
     lines = []
     for name, x in m["datasets"].items():
-        if name not in facts:
+        if name not in fs:
             lines.append(f"source: {name} is duckdb.table('{x['table']}.parquet') extend {{ primary_key: {x['key']} }}")
-    for fact in sorted(facts):
+    for fact in sorted(fs):
         body = [f"  join_one: {r['to']} with {r['fromKey']}" for r in m["relationships"] if r["from"] == fact]
         meas = []
         for k, v in m["measures"].items():
@@ -174,7 +210,8 @@ def emit_malloy(m, outdir):
         for k, v in m["metrics"].items():
             # Malloy sums over no rows to 0 (COALESCE(SUM(..), 0)), so a plain ratio gives +inf for a group
             # with no dimension rows; MetricFlow and SQL give NULL (NULLIF). The guard keeps the ratio the same.
-            meas.append(f"    {k} is pick {v['numerator']} / {v['denominator']} when {v['denominator']} != 0 else null")
+            meas.append(f"    {k} is pick {v['a']} / {v['b']} when {v['b']} != 0 else null" if v["kind"] == "ratio"
+                        else f"    {k} is {v['a']} - {v['b']}")
         x = m["datasets"][fact]
         lines.append(f"source: {fact} is duckdb.table('{x['table']}.parquet') extend {{\n" + "\n".join(body)
                      + "\n  measure:\n" + "\n".join(meas) + "\n}")
@@ -201,12 +238,12 @@ def main():
         print(text)
         sys.exit(2)
     for target, cap in (("metricflow", MF_CAPS), ("malloy", malloy_caps(m))):
-        gaps = unsupported(m, cap)
+        gaps = unsupported(m, cap) + structural_gaps(m, target)
         if gaps:
             report["targets"][target] = {"status": "unsupported", "gaps": gaps}
         else:
             path = emit_metricflow(m, a.data_dir, a.out) if target == "metricflow" else emit_malloy(m, a.out)
-            report["targets"][target] = {"status": "emitted", "path": path}
+            report["targets"][target] = {"status": "emitted", "path": path, "restrictions": restrictions(m, target)}
     json.dump(report, open(os.path.join(a.out, "report.json"), "w"), indent=1)
     print(json.dumps(report, indent=1))
 

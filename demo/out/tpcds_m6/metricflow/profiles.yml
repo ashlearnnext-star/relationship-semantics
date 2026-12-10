@@ -1,0 +1,4 @@
+rs_demo:
+  target: dev
+  outputs:
+    dev: {type: duckdb, path: /opt/bonview/eswc/repo/demo/out/tpcds_m6/metricflow/mf.duckdb, threads: 2}

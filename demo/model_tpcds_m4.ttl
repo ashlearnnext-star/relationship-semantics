@@ -17,7 +17,7 @@
 :sales_item a rs:Relationship ; rs:from :store_sales ; rs:to :item ; rs:fromKey "ss_item_sk" ; rs:toKey "i_item_sk" ;
   rs:cardinality rs:ManyToOne ; rs:unmatchedRows rs:Retain ; rs:joinScope rs:WhenReferenced ; rs:traversal rs:Forward .
 
-:sales a rs:Measure ; rs:dataset :store_sales ; rs:column "ss_ext_sales_price" ; rs:aggregation rs:Sum .
-:employees a rs:Measure ; rs:dataset :store ; rs:column "s_number_employees" ; rs:aggregation rs:Sum ;
+:sales a rs:Measure ; rs:measureGrain :store_sales ; rs:column "ss_ext_sales_price" ; rs:aggregation rs:Sum .
+:employees a rs:Measure ; rs:measureGrain :store ; rs:column "s_number_employees" ; rs:aggregation rs:Sum ;
   rs:memberScope rs:ReferencedMembers .
 :productivity a rs:Metric ; rs:numerator :sales ; rs:denominator :employees ; rs:fanOut rs:GrainSafe .

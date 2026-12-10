@@ -128,16 +128,21 @@ def run_malloy(path, data, groups, metric, outdir):
 def main():
     os.makedirs(OUT, exist_ok=True)
     subprocess.run([sys.executable, os.path.join(HERE, "make_toy.py"), TOY], check=True)
-    cases = [
-        ("toy_referenced", "model_toy.ttl", set_scope("ReferencedMembers"), TOY, GROUPS_TOY),
-        ("toy_all", "model_toy.ttl", set_scope("AllMembers"), TOY, GROUPS_TOY),
-        ("toy_no_memberscope", "model_toy.ttl", drop("memberScope"), TOY, GROUPS_TOY),
-        ("toy_no_fanout", "model_toy.ttl", drop("fanOut"), TOY, GROUPS_TOY),
-        ("tpcds_referenced", "model_tpcds_m4.ttl", set_scope("ReferencedMembers"), TPCDS, GROUPS_TPCDS),
-        ("tpcds_all", "model_tpcds_m4.ttl", set_scope("AllMembers"), TPCDS, GROUPS_TPCDS),
+    keep = lambda g: None
+    P, M6 = ("productivity", "M4_store_productivity"), ("net_sales", "M6_net_sales")
+    cases = [  # name, model, edit, data, groupings, (metric, RQ1 metric), reference kind
+        ("toy_referenced", "model_toy.ttl", set_scope("ReferencedMembers"), TOY, GROUPS_TOY, P, "ref"),
+        ("toy_all", "model_toy.ttl", set_scope("AllMembers"), TOY, GROUPS_TOY, P, "all"),
+        ("toy_no_memberscope", "model_toy.ttl", drop("memberScope"), TOY, GROUPS_TOY, P, None),
+        ("toy_no_fanout", "model_toy.ttl", drop("fanOut"), TOY, GROUPS_TOY, P, None),
+        ("tpcds_referenced", "model_tpcds_m4.ttl", set_scope("ReferencedMembers"), TPCDS, GROUPS_TPCDS, P, "ref"),
+        ("tpcds_all", "model_tpcds_m4.ttl", set_scope("AllMembers"), TPCDS, GROUPS_TPCDS, P, "all"),
+        ("tpcds_m4_no_memberscope", "model_tpcds_m4.ttl", drop("memberScope"), TPCDS, GROUPS_TPCDS, P, None),
+        ("tpcds_m6", "model_tpcds_m6.ttl", keep, TPCDS, GROUPS_TPCDS, M6, "ref"),
+        ("tpcds_m6_no_fanout", "model_tpcds_m6.ttl", drop("fanOut"), TPCDS, GROUPS_TPCDS, M6, None),
     ]
     results = {}
-    for name, src, edit, data, groups in cases:
+    for name, src, edit, data, groups, (metric, rq1metric), refkind in cases:
         model = variant(src, name, edit)
         od = os.path.join(OUT, name)
         p = subprocess.run([sys.executable, os.path.join(HERE, "rs_convert.py"), model, "--data-dir", data, "--out", od],
@@ -149,7 +154,6 @@ def main():
                                             if l.strip().startswith("Message:")})
             results[name] = res
             continue
-        scope = "ReferencedMembers" if name.endswith("referenced") else "AllMembers"
         con = duckdb.connect()
         for t in os.listdir(data):
             if t.endswith(".parquet"):
@@ -158,15 +162,17 @@ def main():
             if info["status"] != "emitted":
                 res["targets"][target] = {"status": "unsupported", "gaps": info["gaps"]}
                 continue
-            runs = (run_mf(info["path"], groups, "productivity") if target == "metricflow"
-                    else run_malloy(info["path"], data, groups, "productivity", os.path.join(od, "malloy", "results")))
+            runs = (run_mf(info["path"], groups, metric) if target == "metricflow"
+                    else run_malloy(info["path"], data, groups, metric, os.path.join(od, "malloy", "results")))
+            allowed = [set(r["group_by_only"]) for r in info.get("restrictions", [])]
             per = {}
             for g, r in runs.items():
                 n = len(groups[g])
-                sql = (rq1.sql_for("M4_store_productivity", g, "left", "safe", "needed") if scope == "ReferencedMembers"
-                       else all_members_sql(g))
+                sql = (rq1.sql_for(rq1metric, g, "left", "safe", "needed") if refkind == "ref" else all_members_sql(g))
                 ref = sql_rows(con, sql, n) if sql else None
-                entry = {"status": r["status"]}
+                predicted_refused = any(not {t for t, _ in groups[g]} <= a for a in allowed)
+                entry = {"status": r["status"], "predicted": "refused" if predicted_refused else "ok",
+                         "prediction_holds": (r["status"] == "refused") == predicted_refused}
                 if r["status"] == "ok":
                     entry["compare"] = compare(ref, r["rows"])
                     entry["value_total"] = r["rows"].get(()) if g == "total" else None

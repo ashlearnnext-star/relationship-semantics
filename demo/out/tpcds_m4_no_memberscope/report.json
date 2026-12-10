@@ -1,0 +1,6 @@
+{
+ "model": "tpcds_m4_no_memberscope.ttl",
+ "shacl_conforms": false,
+ "targets": {},
+ "shacl_report": "Validation Report\nConforms: False\nResults (1):\nConstraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):\n\tSeverity: sh:Violation\n\tSource Shape: rsh:MeasureShape\n\tFocus Node: :employees\n\tValue Node: :employees\n\tSource Constraint: [ sh:message Literal(\"Measure is stored on the one side of a many-to-one relationship and used with a measure of the many side, but does not state rs:memberScope.\") ; sh:prefixes <https://example.org/relsem-shapes#> ; sh:select Literal(\"SELECT $this WHERE {\n        $this rs:measureGrain ?dim .\n        ?r rs:to ?dim ; rs:from ?fact ; rs:cardinality rs:ManyToOne .\n        ?m (rs:numerator|rs:denominator|rs:minuend|rs:subtrahend) $this ;\n           (rs:numerator|rs:denominator|rs:minuend|rs:subtrahend)/rs:measureGrain ?fact .\n        FILTER NOT EXISTS { $this rs:memberScope ?s } }\") ]\n\tMessage: Measure is stored on the one side of a many-to-one relationship and used with a measure of the many side, but does not state rs:memberScope.\n"
+}

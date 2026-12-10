@@ -18,6 +18,8 @@
     "per_grouping": {
      "total": {
       "status": "ok",
+      "predicted": "ok",
+      "prediction_holds": true,
       "compare": {
        "groups": 1,
        "missing": 0,
@@ -30,6 +32,8 @@
      },
      "state": {
       "status": "ok",
+      "predicted": "ok",
+      "prediction_holds": true,
       "compare": {
        "groups": 2,
        "missing": 0,
@@ -53,6 +57,8 @@
     "per_grouping": {
      "total": {
       "status": "ok",
+      "predicted": "ok",
+      "prediction_holds": true,
       "compare": {
        "groups": 1,
        "missing": 0,
@@ -65,6 +71,8 @@
      },
      "state": {
       "status": "ok",
+      "predicted": "ok",
+      "prediction_holds": true,
       "compare": {
        "groups": 3,
        "missing": 0,
@@ -124,6 +132,8 @@
     "per_grouping": {
      "total": {
       "status": "ok",
+      "predicted": "ok",
+      "prediction_holds": true,
       "compare": {
        "groups": 1,
        "missing": 0,
@@ -136,6 +146,8 @@
      },
      "year": {
       "status": "ok",
+      "predicted": "ok",
+      "prediction_holds": true,
       "compare": {
        "groups": 7,
        "missing": 0,
@@ -148,6 +160,8 @@
      },
      "country": {
       "status": "ok",
+      "predicted": "ok",
+      "prediction_holds": true,
       "compare": {
        "groups": 212,
        "missing": 0,
@@ -160,6 +174,8 @@
      },
      "category": {
       "status": "ok",
+      "predicted": "ok",
+      "prediction_holds": true,
       "compare": {
        "groups": 11,
        "missing": 0,
@@ -172,6 +188,8 @@
      },
      "state": {
       "status": "ok",
+      "predicted": "ok",
+      "prediction_holds": true,
       "compare": {
        "groups": 2,
        "missing": 0,
@@ -184,6 +202,8 @@
      },
      "year_category": {
       "status": "ok",
+      "predicted": "ok",
+      "prediction_holds": true,
       "compare": {
        "groups": 77,
        "missing": 0,
@@ -207,6 +227,8 @@
     "per_grouping": {
      "total": {
       "status": "ok",
+      "predicted": "ok",
+      "prediction_holds": true,
       "compare": {
        "groups": 1,
        "missing": 0,
@@ -219,18 +241,26 @@
      },
      "year": {
       "status": "refused",
+      "predicted": "refused",
+      "prediction_holds": true,
       "message": "* No valid join paths exist from the measure to the group-by-item."
      },
      "country": {
       "status": "refused",
+      "predicted": "refused",
+      "prediction_holds": true,
       "message": "* No valid join paths exist from the measure to the group-by-item."
      },
      "category": {
       "status": "refused",
+      "predicted": "refused",
+      "prediction_holds": true,
       "message": "* No valid join paths exist from the measure to the group-by-item."
      },
      "state": {
       "status": "ok",
+      "predicted": "ok",
+      "prediction_holds": true,
       "compare": {
        "groups": 2,
        "missing": 0,
@@ -243,6 +273,8 @@
      },
      "year_category": {
       "status": "refused",
+      "predicted": "refused",
+      "prediction_holds": true,
       "message": "* No valid join paths exist from the measure to the group-by-item."
      }
     }
@@ -258,5 +290,126 @@
     ]
    }
   }
+ },
+ "tpcds_m4_no_memberscope": {
+  "shacl_conforms": false,
+  "convert_exit": 2,
+  "targets": {},
+  "shacl_messages": [
+   "Measure is stored on the one side of a many-to-one relationship and used with a measure of the many side, but does not state rs:memberScope."
+  ]
+ },
+ "tpcds_m6": {
+  "shacl_conforms": true,
+  "convert_exit": 0,
+  "targets": {
+   "metricflow": {
+    "status": "executed",
+    "per_grouping": {
+     "total": {
+      "status": "ok",
+      "predicted": "ok",
+      "prediction_holds": true,
+      "compare": {
+       "groups": 1,
+       "missing": 0,
+       "extra": 0,
+       "value_differs": 0,
+       "match": true
+      },
+      "value_total": 4991646037.27,
+      "ref_total": 4991646037.27
+     },
+     "year": {
+      "status": "ok",
+      "predicted": "ok",
+      "prediction_holds": true,
+      "compare": {
+       "groups": 7,
+       "missing": 0,
+       "extra": 0,
+       "value_differs": 0,
+       "match": true
+      },
+      "value_total": null,
+      "ref_total": null
+     },
+     "country": {
+      "status": "ok",
+      "predicted": "ok",
+      "prediction_holds": true,
+      "compare": {
+       "groups": 212,
+       "missing": 0,
+       "extra": 0,
+       "value_differs": 0,
+       "match": true
+      },
+      "value_total": null,
+      "ref_total": null
+     },
+     "category": {
+      "status": "ok",
+      "predicted": "ok",
+      "prediction_holds": true,
+      "compare": {
+       "groups": 11,
+       "missing": 0,
+       "extra": 0,
+       "value_differs": 0,
+       "match": true
+      },
+      "value_total": null,
+      "ref_total": null
+     },
+     "state": {
+      "status": "ok",
+      "predicted": "ok",
+      "prediction_holds": true,
+      "compare": {
+       "groups": 2,
+       "missing": 0,
+       "extra": 0,
+       "value_differs": 0,
+       "match": true
+      },
+      "value_total": null,
+      "ref_total": null
+     },
+     "year_category": {
+      "status": "ok",
+      "predicted": "ok",
+      "prediction_holds": true,
+      "compare": {
+       "groups": 77,
+       "missing": 0,
+       "extra": 0,
+       "value_differs": 0,
+       "match": true
+      },
+      "value_total": null,
+      "ref_total": null
+     }
+    }
+   },
+   "malloy": {
+    "status": "unsupported",
+    "gaps": [
+     {
+      "subject": "net_sales",
+      "statement": "metric over two fact datasets",
+      "reason": "A Malloy source has one base table; a metric over two facts grouped by shared dimensions needs a dimension reached from both, which this converter does not build."
+     }
+    ]
+   }
+  }
+ },
+ "tpcds_m6_no_fanout": {
+  "shacl_conforms": false,
+  "convert_exit": 2,
+  "targets": {},
+  "shacl_messages": [
+   "Metric combines measures of different datasets but does not state rs:fanOut."
+  ]
  }
 }

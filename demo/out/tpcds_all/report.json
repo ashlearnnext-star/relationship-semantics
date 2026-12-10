@@ -4,7 +4,16 @@
  "targets": {
   "metricflow": {
    "status": "emitted",
-   "path": "/opt/bonview/eswc/repo/demo/out/tpcds_all/metricflow"
+   "path": "/opt/bonview/eswc/repo/demo/out/tpcds_all/metricflow",
+   "restrictions": [
+    {
+     "subject": "employees",
+     "group_by_only": [
+      "store"
+     ],
+     "reason": "MetricFlow reaches no other dimension from a measure on a dimension's semantic model, because the path would cross a one-to-many relationship."
+    }
+   ]
   },
   "malloy": {
    "status": "unsupported",

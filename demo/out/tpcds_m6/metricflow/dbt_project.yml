@@ -1,0 +1,6 @@
+name: rs_demo
+version: '1.0'
+config-version: 2
+profile: rs_demo
+model-paths: [models]
+models: {rs_demo: {+materialized: view}}

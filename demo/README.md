@@ -8,12 +8,13 @@ which statement the tool cannot express. It never falls back to the tool's defau
 |---|---|
 | `model_toy.ttl` | Four stores with 10 employees each; 1,000 of sales at store 1 and one sale of 200 with no store |
 | `model_tpcds_m4.ttl` | TPC-DS store productivity (M4) with the statements of the paper's reference profile |
-| `shapes_model.ttl` | SHACL Core and SHACL-SPARQL shapes on the model: a relationship must state `rs:unmatchedRows`; a metric over two datasets must state `rs:fanOut`; a measure on the one side of a many-to-one relationship, used with a measure of the many side, must state `rs:memberScope` |
+| `model_tpcds_m6.ttl` | TPC-DS net sales (M6): sales minus returns, two facts sharing four dimensions |
+| `shapes_model.ttl` | SHACL Core and SHACL-SPARQL shapes on the model: a relationship must state `rs:unmatchedRows`; a metric over two datasets must state `rs:fanOut`; a measure on the one side of a many-to-one relationship, used with a measure of the many side, must state `rs:memberScope`. Measures state their dataset with `rs:measureGrain`; metrics are ratios (`rs:numerator`, `rs:denominator`) or differences (`rs:minuend`, `rs:subtrahend`) |
 | `rs_convert.py` | The converter: MetricFlow `semantic.yml` plus dbt project, or a Malloy source |
 | `run_demo.py`, `run_malloy.py`, `make_toy.py` | Build the model variants, convert, execute and compare with SQL references |
 
-Run: `PY=... MF_BIN=... MALLOY_PY=... ./run_demo.sh /path/to/tpcds_parquet`. Versions used: dbt-core 1.12.8, MetricFlow 0.214.0, dbt-duckdb 1.11.1;
-Malloy Python package 2024.1096; DuckDB 1.4.5; rdflib and pySHACL.
+Run: `PY=... MF_BIN=... MALLOY_PY=... ./run_demo.sh /path/to/tpcds_parquet`. Versions used: dbt-core 1.12.8, MetricFlow 0.214.0, dbt-duckdb 1.11.1 with DuckDB 2.0.1;
+Malloy Python package 2024.1096 with DuckDB 1.4.5; references, rdflib 7.6.0 and pySHACL 0.40.2 with DuckDB 1.4.5.
 
 ## Results (`out/outcome.json`)
 
@@ -24,7 +25,10 @@ Malloy Python package 2024.1096; DuckDB 1.4.5; rdflib and pySHACL.
 | toy without `rs:memberScope` | fails | not converted | not converted |
 | toy without `rs:fanOut` | fails | not converted | not converted |
 | TPC-DS M4, `rs:ReferencedMembers` | conforms | unsupported (memberScope) | 6 of 6 queries match the reference, 310 groups (total 3,356,167.50) |
-| TPC-DS M4, `rs:AllMembers` | conforms | total and state match the all-members reference (total 1,654,864.98); 4 groupings refused by MetricFlow ("No valid join paths") | unsupported |
+| TPC-DS M4, `rs:AllMembers` | conforms | total and state match the all-members reference (total 1,654,864.98); the converter reports at conversion time that only store attributes can be grouped by, and MetricFlow refuses the other 4 groupings ("No valid join paths") | unsupported |
+| TPC-DS M4 without `rs:memberScope` | fails | not converted | not converted |
+| TPC-DS M6 (net sales) | conforms | 6 of 6 queries match the reference, 310 groups (total 4,991,646,037.27) | unsupported (metric over two facts) |
+| TPC-DS M6 without `rs:fanOut` | fails | not converted | not converted |
 
 References: `rs:ReferencedMembers` uses the paper's reference SQL (`../code/rq1.py`, left outer, grain-safe,
 needed joins); `rs:AllMembers` sums sales over all sales rows and employees over all stores (per state when grouped).

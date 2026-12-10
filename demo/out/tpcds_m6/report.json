@@ -1,0 +1,21 @@
+{
+ "model": "tpcds_m6.ttl",
+ "shacl_conforms": true,
+ "targets": {
+  "metricflow": {
+   "status": "emitted",
+   "path": "/opt/bonview/eswc/repo/demo/out/tpcds_m6/metricflow",
+   "restrictions": []
+  },
+  "malloy": {
+   "status": "unsupported",
+   "gaps": [
+    {
+     "subject": "net_sales",
+     "statement": "metric over two fact datasets",
+     "reason": "A Malloy source has one base table; a metric over two facts grouped by shared dimensions needs a dimension reached from both, which this converter does not build."
+    }
+   ]
+  }
+ }
+}

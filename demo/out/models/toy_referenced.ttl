@@ -19,13 +19,13 @@
 :employees a rs:Measure ;
     rs:aggregation rs:Sum ;
     rs:column "s_number_employees" ;
-    rs:dataset :store ;
+    rs:measureGrain :store ;
     rs:memberScope rs:ReferencedMembers .
 
 :sales a rs:Measure ;
     rs:aggregation rs:Sum ;
     rs:column "ss_ext_sales_price" ;
-    rs:dataset :store_sales .
+    rs:measureGrain :store_sales .
 
 :store a rs:Dataset ;
     rs:attribute "s_state" ;

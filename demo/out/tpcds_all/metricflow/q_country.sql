@@ -28,7 +28,7 @@ Error #1:
 
 Log File:: /opt/bonview/eswc/repo/demo/out/tpcds_all/metricflow/logs/metricflow.log
 Artifact Path: /opt/bonview/eswc/repo/demo/out/tpcds_all/metricflow/target/semantic_manifest.json
-Artifact Modified Time: 2026-12-10T21:25:08.091037
+Artifact Modified Time: 2026-12-10T22:56:25.192229
 
 If you think you found a bug, please report it here:
     https://github.com/dbt-labs/metricflow/issues

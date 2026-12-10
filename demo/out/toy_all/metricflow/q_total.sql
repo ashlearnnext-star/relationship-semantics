@@ -1,4 +1,4 @@
-⠋ Initiating query…⠙ Initiating query…✔ Success 🦄 - query completed after 0.04 seconds
+⠋ Initiating query…⠙ Initiating query…✔ Success 🦄 - query completed after 0.03 seconds
 🔎 SQL (remove --explain to see data or add --show-dataflow-plan to see the generated dataflow plan):
 
 SELECT

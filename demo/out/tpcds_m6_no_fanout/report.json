@@ -1,0 +1,6 @@
+{
+ "model": "tpcds_m6_no_fanout.ttl",
+ "shacl_conforms": false,
+ "targets": {},
+ "shacl_report": "Validation Report\nConforms: False\nResults (1):\nConstraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):\n\tSeverity: sh:Violation\n\tSource Shape: rsh:MetricShape\n\tFocus Node: :net_sales\n\tValue Node: :net_sales\n\tSource Constraint: [ sh:message Literal(\"Metric combines measures of different datasets but does not state rs:fanOut.\") ; sh:prefixes <https://example.org/relsem-shapes#> ; sh:select Literal(\"SELECT $this WHERE {\n        $this (rs:numerator|rs:minuend)/rs:measureGrain ?a ; (rs:denominator|rs:subtrahend)/rs:measureGrain ?b .\n        FILTER (?a != ?b)\n        FILTER NOT EXISTS { $this rs:fanOut ?f } }\") ]\n\tMessage: Metric combines measures of different datasets but does not state rs:fanOut.\n"
+}

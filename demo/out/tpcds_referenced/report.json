@@ -14,7 +14,8 @@
   },
   "malloy": {
    "status": "emitted",
-   "path": "/opt/bonview/eswc/repo/demo/out/tpcds_referenced/malloy/model.malloy"
+   "path": "/opt/bonview/eswc/repo/demo/out/tpcds_referenced/malloy/model.malloy",
+   "restrictions": []
   }
  }
 }

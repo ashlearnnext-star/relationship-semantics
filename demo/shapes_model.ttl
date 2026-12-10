@@ -19,14 +19,16 @@ rsh:MetricShape a sh:NodeShape ; sh:targetClass rs:Metric ;
   sh:sparql [ sh:prefixes rsh: ;
     sh:message "Metric combines measures of different datasets but does not state rs:fanOut." ;
     sh:select """SELECT $this WHERE {
-        $this rs:numerator/rs:dataset ?a ; rs:denominator/rs:dataset ?b . FILTER (?a != ?b)
+        $this (rs:numerator|rs:minuend)/rs:measureGrain ?a ; (rs:denominator|rs:subtrahend)/rs:measureGrain ?b .
+        FILTER (?a != ?b)
         FILTER NOT EXISTS { $this rs:fanOut ?f } }""" ] .
 
 rsh:MeasureShape a sh:NodeShape ; sh:targetClass rs:Measure ;
   sh:sparql [ sh:prefixes rsh: ;
     sh:message "Measure is stored on the one side of a many-to-one relationship and used with a measure of the many side, but does not state rs:memberScope." ;
     sh:select """SELECT $this WHERE {
-        $this rs:dataset ?dim .
+        $this rs:measureGrain ?dim .
         ?r rs:to ?dim ; rs:from ?fact ; rs:cardinality rs:ManyToOne .
-        ?m (rs:numerator|rs:denominator) $this ; (rs:numerator|rs:denominator)/rs:dataset ?fact .
+        ?m (rs:numerator|rs:denominator|rs:minuend|rs:subtrahend) $this ;
+           (rs:numerator|rs:denominator|rs:minuend|rs:subtrahend)/rs:measureGrain ?fact .
         FILTER NOT EXISTS { $this rs:memberScope ?s } }""" ] .

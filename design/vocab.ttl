@@ -27,7 +27,7 @@ rs:ManyToOne a rs:Cardinality . rs:OneToMany a rs:Cardinality . rs:OneToOne a rs
 rs:Cardinality owl:equivalentClass qb4o:Cardinality .
 rs:ManyToOne owl:sameAs qb4o:ManyToOne . rs:OneToMany owl:sameAs qb4o:OneToMany .
 rs:OneToOne owl:sameAs qb4o:OneToOne . rs:ManyToMany owl:sameAs qb4o:ManyToMany .
-rs:measureGrain a owl:ObjectProperty ;
+rs:measureGrain a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain rs:Measure ; rdfs:range rs:Dataset ;
   rdfs:comment "The dataset whose rows a measure is aggregated over; a measure is never aggregated over the rows of a join that repeats them." .
 rs:fanOut a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:range rs:FanOutPolicy ;
   rdfs:comment "What a query does when a path from a measure's grain increases the number of rows." .
@@ -65,9 +65,10 @@ rs:to a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain rs:Relationship
 rs:fromKey a owl:DatatypeProperty ; rdfs:domain rs:Relationship .
 rs:toKey a owl:DatatypeProperty ; rdfs:domain rs:Relationship .
 rs:Measure a owl:Class ; rdfs:comment "An aggregation of one column of one dataset." .
-rs:dataset a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain rs:Measure ; rdfs:range rs:Dataset .
 rs:column a owl:DatatypeProperty ; rdfs:domain rs:Measure .
 rs:aggregation a owl:ObjectProperty ; rdfs:domain rs:Measure . rs:Sum a owl:NamedIndividual .
-rs:Metric a owl:Class ; rdfs:comment "A ratio of two measures." .
+rs:Metric a owl:Class ; rdfs:comment "A ratio (numerator, denominator) or a difference (minuend, subtrahend) of two measures." .
 rs:numerator a owl:ObjectProperty ; rdfs:domain rs:Metric ; rdfs:range rs:Measure .
 rs:denominator a owl:ObjectProperty ; rdfs:domain rs:Metric ; rdfs:range rs:Measure .
+rs:minuend a owl:ObjectProperty ; rdfs:domain rs:Metric ; rdfs:range rs:Measure .
+rs:subtrahend a owl:ObjectProperty ; rdfs:domain rs:Metric ; rdfs:range rs:Measure .
